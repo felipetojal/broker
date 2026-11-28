@@ -1,59 +1,87 @@
 services:
   postgres:
-    image: postgres:18
+    image: postgres:15-alpine
     environment:
-      POSTGRES_DB: mercado
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # devo usar o valor que ja esta no env
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: Bolsa
     ports:
       - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # z permite compartilhar o diretório entre postgres e db_schema no SELinux.
+      - ./db/init:/docker-entrypoint-initdb.d:ro,z
     healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d Bolsa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
       start_period: 10s
-      test: pg_isready -U $${POSTGRES_USER} -d mercado
-      interval: 10s #dois segundos de intervalo
-      retries: 3 #numero de tentativas maxiimas eu acho
-    restart: unless-stopped
-    volumes:
-      - postgres_data:/var/lib/postgresql
-      - ./db:/docker-entrypoint-initdb.d:ro
 
-
-
-
-  rabbitmq:
-    image: rabbitmq:4-management
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER} #Ambos vem do env
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
-    healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    volumes:
-      - rabbitmq_data:/var/lib/rabbitmq
-
-
-  pgadmin:
-    image: dpage/pgadmin4
-    ports:
-      - "5050:80"
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
-    profiles: ["dev"]
+  # Também aplica o schema a um volume já inicializado: os scripts de init do
+  # PostgreSQL, sozinhos, só executam quando o diretório de dados está vazio.
+  db_schema:
+    image: postgres:15-alpine
     depends_on:
       postgres:
         condition: service_healthy
+    environment:
+      PGPASSWORD: postgres
+    volumes:
+      - ./db/init:/schema:ro,z
+    entrypoint: ["psql"]
+    command:
+      - "-h"
+      - "postgres"
+      - "-U"
+      - "postgres"
+      - "-d"
+      - "Bolsa"
+      - "-v"
+      - "ON_ERROR_STOP=1"
+      - "-f"
+      - "/schema/001_schema.sql"
+    restart: "no"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    hostname: rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  motor_p:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db_schema:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      - DB_URL=postgres://postgres:postgres@postgres:5432/Bolsa
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - TICKERS=PETR4,PRIO3,ITUB4,BBDC4
+      - TRADE_QUEUE=bolsa_trades_petroleo
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro,z
+    depends_on:
+      - motor_p
 
 volumes:
   postgres_data:
   rabbitmq_data:
-
-
-
-
-
