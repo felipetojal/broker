@@ -78,6 +78,9 @@ func main() {
 	if err := db.EnsureDurableSchema(bootCtx, pool); err != nil {
 		log.Fatal(err)
 	}
+	if err := auth.EnsureSchema(bootCtx, pool); err != nil {
+		log.Fatal(err)
+	}
 	worker := db.NewBatchWorker(pool, 100)
 	workerDone := make(chan struct{})
 	go func() {
@@ -97,6 +100,10 @@ func main() {
 	hub := ws.NewHub()
 	go hub.Run()
 	um := &user.UserManager{Users: make(map[string]*user.User)}
+	authService, err := newAuthService(pool, um)
+	if err != nil {
+		log.Fatalf("autenticação: %v", err)
+	}
 	store := db.NewOrderStore(pool, um)
 	ex := engine.NewExchange(rabbit, store)
 
@@ -199,40 +206,28 @@ func main() {
 				return
 			}
 
-			ws.SeveWs(hub, ex, um, w, r, userID)
+			ws.SeveWs(hub, ex, um, w, r, ws.Session{UserID: userID})
 		})
 		log.Println("Rota de teste sem JWT habilitada: /ws-test?user_id=load_buyer_0")
 	}
 
 	testkit.Register(um, ex)
 
+	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
+
 	// Configuração do WebSocket
 	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
-		tokenStr := r.URL.Query().Get("token")
-		userID, err := auth.ValidateToken(tokenStr)
-		if err != nil {
+		session, err := authService.Authenticate(r.Context(), r.URL.Query().Get("token"))
+		if errors.Is(err, auth.ErrInvalidToken) {
 			http.Error(w, "Nao autorizado: token invalido", http.StatusUnauthorized)
 			return
 		}
-		ws.SeveWs(hub, ex, um, w, r, userID)
-	})
-
-	http.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
-		userID := r.URL.Query().Get("user_id")
-
-		if userID == "" {
-			userID = "trader_anonimo"
-		}
-
-		tokenString, err := auth.GenerateToken(userID)
 		if err != nil {
-			http.Error(w, "Falha ao gerar o token de acesso", http.StatusInternalServerError)
+			log.Printf("auth: %v", err)
+			http.Error(w, "Falha ao validar a sessao", http.StatusServiceUnavailable)
 			return
 		}
-
-		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		fmt.Fprintf(w, `{"token" : "%s"}`, tokenString)
+		ws.SeveWs(hub, ex, um, w, r, webSocketSession(authService, session))
 	})
 
 	sigChan := make(chan os.Signal, 1)

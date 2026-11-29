@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -19,8 +20,11 @@ func TestClientUsesLoginJWTAndArrayOrderContract(t *testing.T) {
 	upgrader := websocket.Upgrader{}
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		if req.URL.Path == "/login" {
-			if req.URL.Query().Get("user_id") != "bot" {
-				t.Error("identidade perdida")
+			var body map[string]string
+			if req.Method != http.MethodPost || req.URL.RawQuery != "" ||
+				json.NewDecoder(req.Body).Decode(&body) != nil ||
+				body["username"] != "bot" || body["password"] != "senha-de-teste" {
+				t.Error("login deve enviar identidade e senha no corpo")
 			}
 			w.Header().Set("Content-Type", "application/json")
 			w.Write([]byte(`{"token":"test-token"}`))
@@ -50,7 +54,7 @@ func TestClientUsesLoginJWTAndArrayOrderContract(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	r := &runner{cfg: config{Server: server.URL}, connections: map[string]*websocket.Conn{}, messages: make(chan incoming, 10), done: make(chan struct{}), history: f, ledger: rt.New([]*rt.Account{{ID: "bot", Cash: 1000}}, 100)}
+	r := &runner{cfg: config{Server: server.URL, password: "senha-de-teste"}, connections: map[string]*websocket.Conn{}, messages: make(chan incoming, 10), done: make(chan struct{}), history: f, ledger: rt.New([]*rt.Account{{ID: "bot", Cash: 1000}}, 100)}
 	defer close(r.done)
 	defer func() {
 		for _, conn := range r.connections {

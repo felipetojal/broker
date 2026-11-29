@@ -7,42 +7,52 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var SecretKey = []byte("Chave")
+const (
+	issuer = "bolsa-motor"
+	// MinSecretLength é o tamanho mínimo, em bytes, da chave HMAC.
+	MinSecretLength = 32
+)
 
-func ValidateToken(tokenString string) (string, error) {
-	token, err := jwt.Parse(
-		tokenString, 
-		func(token *jwt.Token) (interface{}, error){
-			if _,ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
-				return nil, errors.New("metodo de assinatura invalido")
-			}
-			return SecretKey, nil
-		})
+// ErrInvalidToken é devolvido para qualquer token recusado, sem detalhar o motivo.
+var ErrInvalidToken = errors.New("token inválido ou expirado")
 
-		if err != nil || !token.Valid {
-			return "", errors.New("token invalido ou expirado")
-		}
-
-		claims, ok := token.Claims.(jwt.MapClaims)
-		if !ok {
-			return "", errors.New("payload invalido")
-		}
-
-		userID, ok := claims["user_id"].(string)
-		if !ok {
-			return "", errors.New("user_id ausente no token")
-		}
-
-		return userID, nil
+type claims struct {
+	SessionID string `json:"sid"`
+	jwt.RegisteredClaims
 }
 
-func GenerateToken(userID string) (string, error) {
-	claims := jwt.MapClaims{
-		"user_id" : userID,
-		"exp" : time.Now().Add(time.Hour * 24).Unix(),
-		"iat" : time.Now().Unix(),
-	}
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+// Session identifica um login ativo de um investidor.
+type Session struct {
+	ID        string
+	UserID    string
+	ExpiresAt time.Time
+}
 
-	return token.SignedString(SecretKey)
+func signToken(secret []byte, s Session) (string, error) {
+	c := claims{
+		SessionID: s.ID,
+		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    issuer,
+			Subject:   s.UserID,
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			ExpiresAt: jwt.NewNumericDate(s.ExpiresAt),
+		},
+	}
+	return jwt.NewWithClaims(jwt.SigningMethodHS256, c).SignedString(secret)
+}
+
+// parseToken confere assinatura, algoritmo, emissor e validade. A revogação
+// da sessão é conferida separadamente no banco.
+func parseToken(secret []byte, token string) (Session, error) {
+	var c claims
+	_, err := jwt.ParseWithClaims(token, &c,
+		func(*jwt.Token) (any, error) { return secret, nil },
+		jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
+		jwt.WithIssuer(issuer),
+		jwt.WithExpirationRequired(),
+	)
+	if err != nil || c.Subject == "" || c.SessionID == "" {
+		return Session{}, ErrInvalidToken
+	}
+	return Session{ID: c.SessionID, UserID: c.Subject, ExpiresAt: c.ExpiresAt.Time}, nil
 }

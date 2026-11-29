@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/engine"
@@ -17,6 +18,9 @@ const (
 	pongWait       = 60 * time.Second
 	pingPeriord    = (pongWait * 9) / 10
 	maxMessageSize = 512
+
+	// closeSessionEnded avisa o cliente de que precisa fazer login novamente.
+	closeSessionEnded = 4001
 )
 
 var (
@@ -32,19 +36,69 @@ var upgrader = websocket.Upgrader{
 	},
 }
 
+// Session identifica o login que abriu a conexão. Nas rotas de teste, ID e
+// ExpiresAt ficam vazios.
+type Session struct {
+	UserID    string
+	ID        string
+	ExpiresAt time.Time
+	// StillActive é conferida após o registro no hub, para não aceitar uma
+	// sessão encerrada durante o handshake.
+	StillActive func() bool
+	// Greeting monta a primeira mensagem, com o estado atual do investidor.
+	Greeting func() ([]byte, error)
+}
+
 type Client struct {
-	hub    *Hub
-	um     *user.UserManager
-	conn   *websocket.Conn
-	ex     *engine.Exchange
-	send   chan []byte
-	UserId string
+	hub     *Hub
+	um      *user.UserManager
+	conn    *websocket.Conn
+	ex      *engine.Exchange
+	session Session
+	// send nunca é fechado: o encerramento é sinalizado por done, o que evita
+	// escrita em canal fechado.
+	send        chan []byte
+	done        chan struct{}
+	closeOnce   sync.Once
+	closeCode   int
+	closeReason string
+}
+
+// close pode ser chamado por qualquer goroutine, mais de uma vez.
+func (c *Client) close(code int, reason string) {
+	c.closeOnce.Do(func() {
+		c.closeCode, c.closeReason = code, reason
+		close(c.done)
+	})
+}
+
+func (c *Client) closed() bool {
+	select {
+	case <-c.done:
+		return true
+	default:
+		return false
+	}
+}
+
+// reply enfileira uma resposta, sem bloquear uma conexão já encerrada.
+func (c *Client) reply(payload []byte) {
+	select {
+	case c.send <- payload:
+	case <-c.done:
+	}
 }
 
 func (c *Client) readPump() {
+	if !c.session.ExpiresAt.IsZero() {
+		expiry := time.AfterFunc(time.Until(c.session.ExpiresAt), func() {
+			c.close(closeSessionEnded, "sessão expirada")
+		})
+		defer expiry.Stop()
+	}
 	defer func() {
+		c.close(websocket.CloseNormalClosure, "")
 		c.hub.unregister <- c
-		c.conn.Close()
 	}()
 
 	c.conn.SetReadLimit(maxMessageSize)
@@ -71,7 +125,11 @@ func (c *Client) readPump() {
 		}
 
 		for _, order := range orders {
-			order.IdUser = c.UserId
+			// Nenhuma ordem é aceita depois de logout ou expiração.
+			if c.closed() {
+				return
+			}
+			order.IdUser = c.session.UserID
 			status, message := "accepted", "Ordem persistida."
 			var err error
 			if order.FlagCancelar {
@@ -84,7 +142,7 @@ func (c *Client) readPump() {
 				status, message = "error", err.Error()
 			}
 			payload, _ := json.Marshal(map[string]string{"status": status, "id": order.Id, "ticker": order.Ticker, "message": message})
-			c.send <- payload
+			c.reply(payload)
 		}
 	}
 }
@@ -93,17 +151,20 @@ func (c *Client) writePump() {
 	ticker := time.NewTicker(pingPeriord)
 	defer func() {
 		ticker.Stop()
+		c.close(websocket.CloseNormalClosure, "")
 		c.conn.Close()
 	}()
 
 	for {
 		select {
-		case message, ok := <-c.send:
+		case <-c.done:
+			deadline := time.Now().Add(writeWait)
+			_ = c.conn.WriteControl(websocket.CloseMessage,
+				websocket.FormatCloseMessage(c.closeCode, c.closeReason), deadline)
+			return
+
+		case message := <-c.send:
 			c.conn.SetWriteDeadline(time.Now().Add(writeWait))
-			if !ok {
-				c.conn.WriteMessage(websocket.CloseMessage, []byte{})
-				return
-			}
 			w, err := c.conn.NextWriter(websocket.TextMessage)
 			if err != nil {
 				return
@@ -129,7 +190,8 @@ func (c *Client) writePump() {
 	}
 }
 
-func SeveWs(hub *Hub, ex *engine.Exchange, um *user.UserManager, w http.ResponseWriter, r *http.Request, usedID string) {
+// SeveWs promove a requisição já autenticada a uma conexão WebSocket.
+func SeveWs(hub *Hub, ex *engine.Exchange, um *user.UserManager, w http.ResponseWriter, r *http.Request, session Session) {
 	conn, err := upgrader.Upgrade(w, r, nil)
 
 	if err != nil {
@@ -138,15 +200,27 @@ func SeveWs(hub *Hub, ex *engine.Exchange, um *user.UserManager, w http.Response
 	}
 
 	client := &Client{
-		hub:    hub,
-		conn:   conn,
-		ex:     ex,
-		um:     um,
-		send:   make(chan []byte, 256),
-		UserId: usedID,
+		hub:     hub,
+		conn:    conn,
+		ex:      ex,
+		um:      um,
+		session: session,
+		send:    make(chan []byte, 256),
+		done:    make(chan struct{}),
 	}
 	client.hub.register <- client
 
 	go client.writePump()
+	if session.StillActive != nil && !session.StillActive() {
+		client.close(closeSessionEnded, "sessão encerrada")
+	}
+	// Registrar antes de copiar o estado garante que nenhum evento se perca.
+	if session.Greeting != nil {
+		if greeting, err := session.Greeting(); err != nil {
+			log.Printf("estado inicial de %s: %v", session.UserID, err)
+		} else {
+			client.reply(greeting)
+		}
+	}
 	go client.readPump()
 }

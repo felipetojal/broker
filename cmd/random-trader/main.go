@@ -27,6 +27,7 @@ import (
 
 	pa "github.com/gabrielamb2k/Multiplayer-market-trading/internal/agents/priceaction"
 	rt "github.com/gabrielamb2k/Multiplayer-market-trading/internal/agents/randomtrader"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/auth"
 	"github.com/gorilla/websocket"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -57,6 +58,7 @@ type config struct {
 	Cash           int64         `json:"prepare_cash"`
 	Stock          int64         `json:"prepare_stock"`
 	dbURL, output  string
+	password       string // AGENT_PASSWORD; nunca é gravada nos relatórios
 	prepare        bool
 
 	ZScoreEntryOffset int64 `json:"zscore_entry_offset_centavos,omitempty"`
@@ -183,6 +185,10 @@ func run() error {
 	if err := validate(c); err != nil {
 		return err
 	}
+	c.password = os.Getenv("AGENT_PASSWORD")
+	if len(c.password) < auth.MinPasswordLength || len(c.password) > auth.MaxPasswordLength {
+		return fmt.Errorf("defina AGENT_PASSWORD com %d a %d caracteres", auth.MinPasswordLength, auth.MaxPasswordLength)
+	}
 	c.ThresholdPct = math.Round(c.ThresholdPct*100) / 100
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
@@ -211,7 +217,8 @@ func run() error {
 			conn.Close()
 		}
 	}()
-	setup, stop := context.WithTimeout(ctx, 15*time.Second)
+	// Cada login verifica a senha, o que leva uma fração de segundo.
+	setup, stop := context.WithTimeout(ctx, 15*time.Second+time.Duration(c.Agents)*2*time.Second)
 	defer stop()
 	if err := r.load(setup); err != nil {
 		return err
@@ -298,8 +305,11 @@ func validate(c config) error {
 	return nil
 }
 func prepare(ctx context.Context, pool *pgxpool.Pool, c config, ids []string) error {
-	ctx, stop := context.WithTimeout(ctx, 10*time.Second)
+	ctx, stop := context.WithTimeout(ctx, 2*time.Minute)
 	defer stop()
+	if err := auth.EnsureSchema(ctx, pool); err != nil {
+		return err
+	}
 	tx, err := pool.Begin(ctx)
 	if err != nil {
 		return err
@@ -319,6 +329,13 @@ func prepare(ctx context.Context, pool *pgxpool.Pool, c config, ids []string) er
 		}
 		if tag.RowsAffected() != 1 {
 			return fmt.Errorf("%s já existe: use outro run-id; nenhum saldo foi redefinido", id)
+		}
+		hash, err := auth.HashPassword(c.password)
+		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `INSERT INTO auth_credentials(user_id,password_hash) VALUES($1,$2)`, id, hash); err != nil {
+			return err
 		}
 		if _, err := tx.Exec(ctx, `INSERT INTO inventory(user_id,ticker,quantity) VALUES($1,$2,$3)`, id, c.Ticker, c.Stock); err != nil {
 			return err
@@ -400,11 +417,13 @@ func (r *runner) connect(ctx context.Context, id string) error {
 func (r *runner) connectOnce(ctx context.Context, id string) error {
 	u, _ := url.Parse(r.cfg.Server)
 	u.Path = "/login"
-	q := u.Query()
-	q.Set("user_id", id)
-	u.RawQuery = q.Encode()
-	req, _ := http.NewRequestWithContext(ctx, "GET", u.String(), nil)
-	client := http.Client{Timeout: 5 * time.Second}
+	body, err := json.Marshal(map[string]string{"username": id, "password": r.cfg.password})
+	if err != nil {
+		return err
+	}
+	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, u.String(), bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	client := http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
 		return fmt.Errorf("login indisponível para %s", id)
@@ -423,7 +442,7 @@ func (r *runner) connectOnce(ctx context.Context, id string) error {
 		u.Scheme = "ws"
 	}
 	u.Path = "/ws"
-	q = url.Values{}
+	q := url.Values{}
 	q.Set("token", login.Token)
 	u.RawQuery = q.Encode()
 	dialer := websocket.Dialer{HandshakeTimeout: 5 * time.Second}

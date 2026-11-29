@@ -72,6 +72,9 @@ services:
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
       - TICKERS=PETR4,PRIO3,ITUB4,BBDC4
       - TRADE_QUEUE=bolsa_trades_petroleo
+      # Chave dos tokens: definida no arquivo .env (veja .env.example).
+      - JWT_SECRET=${JWT_SECRET:?defina JWT_SECRET no arquivo .env}
+      - SESSION_TTL=${SESSION_TTL:-8h}
 
   nginx:
     image: nginx:alpine
