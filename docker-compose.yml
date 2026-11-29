@@ -1,3 +1,21 @@
+# Agentes automatizados (perfil "agentes"):
+#   docker compose --profile agentes up -d --build
+x-agente: &agente
+  # Mesma imagem do motor, construída pelo serviço motor_p.
+  image: bolsa-app
+  pull_policy: never
+  profiles: [agentes]
+  depends_on:
+    motor_p:
+      condition: service_started
+  environment:
+    - DB_URL=postgres://postgres:postgres@postgres:5432/Bolsa
+    - AGENT_PASSWORD=${AGENT_PASSWORD:-}
+  # Cada execução dura AGENT_DURATION; o Compose inicia a seguinte.
+  restart: unless-stopped
+  # Tempo para cancelar as ordens abertas ao parar.
+  stop_grace_period: 30s
+
 services:
   postgres:
     image: postgres:15-alpine
@@ -60,7 +78,12 @@ services:
 
   motor_p:
     build: .
+    image: bolsa-app
     depends_on:
+      agentes_prepare:
+        condition: service_completed_successfully
+        # Só existe quando o perfil "agentes" está ativo.
+        required: false
       postgres:
         condition: service_healthy
       db_schema:
@@ -75,6 +98,47 @@ services:
       # Chave dos tokens: definida no arquivo .env (veja .env.example).
       - JWT_SECRET=${JWT_SECRET:?defina JWT_SECRET no arquivo .env}
       - SESSION_TTL=${SESSION_TTL:-8h}
+
+  # Cria as contas que faltam, antes de o motor carregar os investidores.
+  agentes_prepare:
+    image: bolsa-app
+    pull_policy: never
+    profiles: [agentes]
+    depends_on:
+      db_schema:
+        condition: service_completed_successfully
+    environment:
+      - DB_URL=postgres://postgres:postgres@postgres:5432/Bolsa
+      - AGENT_PASSWORD=${AGENT_PASSWORD:-}
+      - AGENT_COUNT=${AGENT_COUNT:-6}
+    command:
+      - sh
+      - -c
+      - >-
+        for t in PETR4 PRIO3 ITUB4 BBDC4; do
+        ./agentes -prepare -if-missing -run-id "compose-$$t" -ticker "$$t" -agents "$$AGENT_COUNT" || exit 1;
+        done
+    restart: "no"
+
+  agentes_petr4:
+    <<: *agente
+    command: ["./agentes", "-server", "http://motor_p:8080", "-run-id", "compose-PETR4", "-ticker", "PETR4",
+              "-agents", "${AGENT_COUNT:-6}", "-strategy", "random", "-duration", "${AGENT_DURATION:-10m}", "-cancel-open"]
+
+  agentes_prio3:
+    <<: *agente
+    command: ["./agentes", "-server", "http://motor_p:8080", "-run-id", "compose-PRIO3", "-ticker", "PRIO3",
+              "-agents", "${AGENT_COUNT:-6}", "-strategy", "random", "-duration", "${AGENT_DURATION:-10m}", "-cancel-open"]
+
+  agentes_itub4:
+    <<: *agente
+    command: ["./agentes", "-server", "http://motor_p:8080", "-run-id", "compose-ITUB4", "-ticker", "ITUB4",
+              "-agents", "${AGENT_COUNT:-6}", "-strategy", "random", "-duration", "${AGENT_DURATION:-10m}", "-cancel-open"]
+
+  agentes_bbdc4:
+    <<: *agente
+    command: ["./agentes", "-server", "http://motor_p:8080", "-run-id", "compose-BBDC4", "-ticker", "BBDC4",
+              "-agents", "${AGENT_COUNT:-6}", "-strategy", "random", "-duration", "${AGENT_DURATION:-10m}", "-cancel-open"]
 
   nginx:
     image: nginx:alpine

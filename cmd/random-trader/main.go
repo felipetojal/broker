@@ -60,6 +60,8 @@ type config struct {
 	dbURL, output  string
 	password       string // AGENT_PASSWORD; nunca é gravada nos relatórios
 	prepare        bool
+	ifMissing      bool
+	cancelOpen     bool
 
 	ZScoreEntryOffset int64 `json:"zscore_entry_offset_centavos,omitempty"`
 }
@@ -180,6 +182,8 @@ func run() error {
 	flag.StringVar(&c.dbURL, "db-url", env("DB_URL", "postgres://postgres:postgres@localhost:5433/Bolsa"), "PostgreSQL da aplicação; prefere DB_URL")
 	flag.StringVar(&c.output, "out", "agent_runs", "pasta dos resultados")
 	flag.BoolVar(&c.prepare, "prepare", false, "cria contas; exige motor parado; não redefine contas existentes")
+	flag.BoolVar(&c.ifMissing, "if-missing", false, "com -prepare: cria só as contas que faltam")
+	flag.BoolVar(&c.cancelOpen, "cancel-open", false, "antes de executar, cancela ordens abertas destas contas")
 	flag.Lookup("db-url").DefValue = "DB_URL ou PostgreSQL local na porta 5433"
 	flag.Parse()
 	if err := validate(c); err != nil {
@@ -220,6 +224,11 @@ func run() error {
 	// Cada login verifica a senha, o que leva uma fração de segundo.
 	setup, stop := context.WithTimeout(ctx, 15*time.Second+time.Duration(c.Agents)*2*time.Second)
 	defer stop()
+	if c.cancelOpen {
+		if err := r.cancelLeftovers(setup); err != nil {
+			return err
+		}
+	}
 	if err := r.load(setup); err != nil {
 		return err
 	}
@@ -310,6 +319,17 @@ func prepare(ctx context.Context, pool *pgxpool.Pool, c config, ids []string) er
 	if err := auth.EnsureSchema(ctx, pool); err != nil {
 		return err
 	}
+	if c.ifMissing {
+		// Sem nada a criar, não exige o motor parado.
+		var existing int
+		if err := pool.QueryRow(ctx, `SELECT count(*) FROM users WHERE id=ANY($1::text[])`, ids).Scan(&existing); err != nil {
+			return err
+		}
+		if existing == len(ids) {
+			log.Printf("As %d contas já existem; nada a criar", existing)
+			return nil
+		}
+	}
 	tx, err := pool.Begin(ctx)
 	if err != nil {
 		return err
@@ -328,6 +348,9 @@ func prepare(ctx context.Context, pool *pgxpool.Pool, c config, ids []string) er
 			return err
 		}
 		if tag.RowsAffected() != 1 {
+			if c.ifMissing {
+				continue
+			}
 			return fmt.Errorf("%s já existe: use outro run-id; nenhum saldo foi redefinido", id)
 		}
 		hash, err := auth.HashPassword(c.password)

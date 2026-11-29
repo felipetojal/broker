@@ -45,6 +45,9 @@
             color: #c0caf5; 
         }
         input { width: 100px; }
+        input[type="password"], #username { width: 150px; }
+        .form-container, #account { margin-bottom: 15px; }
+        [hidden] { display: none !important; }
         button { 
             cursor: pointer; 
             background: #7aa2f7; 
@@ -61,349 +64,313 @@
     <h2>Terminal da Bolsa - Tempo Real</h2>
     <p>Status: <span id="status" style="color: #f7768e; font-weight: bold;">Desconectado</span></p>
 
+    <!-- Cadastro, login e logout -->
+    <form class="form-container" id="authForm">
+        <div class="input-group">
+            <label for="username">Usuário</label>
+            <input type="text" id="username" autocomplete="username" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Senha (mín. 8)</label>
+            <input type="password" id="password" autocomplete="current-password">
+        </div>
+        <button id="btnLogin" type="submit">Entrar</button>
+        <button id="btnRegister" type="button">Cadastrar</button>
+        <button id="btnLogout" type="button" hidden>Sair</button>
+    </form>
+
+    <!-- Estado da conta, sempre informado pelo servidor -->
+    <section id="account" hidden>
+        <p>Saldo disponível: <strong id="cash"></strong> | Reservado em ordens: <strong id="reservedCash"></strong></p>
+        <p>Carteira (livre + reservado): <strong id="positions"></strong></p>
+    </section>
+
     <!-- Console de Logs -->
     <div id="log"></div>
 
-    <!-- Formulário que substitui o input de texto antigo -->
     <div class="form-container">
         <div class="input-group">
-            <label>ID Usuário</label>
-            <input type="text" id="idUser" value="1">
-        </div>
-        <div class="input-group">
-            <label>Ação (Ticker)</label>
+            <label for="ticker">Ação (Ticker)</label>
             <input type="text" id="ticker" value="PETR4" style="text-transform: uppercase;">
         </div>
         <div class="input-group">
-            <label>Preço</label>
-            <input type="number" id="price" value="10">
+            <label for="price">Preço (centavos)</label>
+            <input type="number" id="price" value="100">
         </div>
         <div class="input-group">
-            <label>Quantidade</label>
-            <input type="number" id="quantity" value="100">
+            <label for="quantity">Quantidade</label>
+            <input type="number" id="quantity" value="10">
         </div>
         <div class="input-group">
-            <label>Tipo de Ordem</label>
+            <label for="side">Tipo de Ordem</label>
             <select id="side">
                 <option value="1">Compra (Bid)</option>
                 <option value="2">Venda (Ask)</option>
             </select>
         </div>
-        <button id="btnConnect" onclick="conectar()">Conectar</button>
-        <button id="btnDisconnect" onclick="desconectar()" disabled>Desconectar</button>
-        <button id="btnSend" onclick="sendOrder()" disabled>Enviar Ordem</button>
+        <button id="btnSend" disabled>Enviar Ordem</button>
     </div>
-    <h3>Ordens enviadas nesta sessão</h3>
-    <p>Envio não confirma aceitação ou execução. Cancelamentos dependem de confirmação do servidor. A quantidade exibida é a restante após as execuções recebidas. Ordens totalmente executadas ficam sem ação de cancelamento.</p>
-    <table id="activeOrders" style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 20px;">
+
+    <h3>Ordens abertas</h3>
+    <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 20px;">
         <thead>
             <tr style="border-bottom: 1px solid #414868;">
-                <th>ID</th><th>Tipo</th><th>Ativo</th><th>Qtd restante</th><th>Preço</th><th>Situação</th><th>Ação</th>
+                <th>ID</th><th>Tipo</th><th>Ativo</th><th>Qtd no livro</th><th>Preço</th><th>Ação</th>
             </tr>
         </thead>
-        <tbody></tbody>
+        <tbody id="orders"></tbody>
     </table>
     <script>
-
-const logDiv = document.getElementById("log");
-const statusSpan = document.getElementById("status");
-const idUserInput = document.getElementById("idUser");
-const tickerInput = document.getElementById("ticker");
-const priceInput = document.getElementById("price");
-const quantityInput = document.getElementById("quantity");
-const sideInput = document.getElementById("side");
-const btnConnect = document.getElementById("btnConnect");
-const btnDisconnect = document.getElementById("btnDisconnect");
-const btnSend = document.getElementById("btnSend");
-// Ao abrir o arquivo diretamente, usa o motor executado no Fedora.
-const baseURL = location.protocol === "file:"
-    ? "http://localhost:8080" : location.origin;
+'use strict';
+const $ = id => document.getElementById(id);
+const SESSION_ENDED = 4001;
+const TOKEN_KEY = "bolsaToken";
+let token = readToken();
 let socket = null;
-let authenticatedUser = "";
-let connecting = false;
-const ordersById = new Map();
-// Cada execução deve manter o mesmo id_trade em reentregas.
-const processedTrades = new Map();
+let userID = "";
+let retryTimer = null;
+let retryDelay = 1000;
+let syncSequence = 0;
 
-function applyTrade(data) {
-    const quantity = Number(data.quantity);
-    const buyID = data.buy_order_id;
-    // Compatibilidade com a tag antiga do Trade.IdSellOrder.
-    const sellID = data.sell_order_id || data.buy_sell_id;
-    if (!Number.isSafeInteger(quantity) || quantity <= 0) {
-        appendLog("Evento de trade com quantidade inválida; ordens não alteradas.");
-        return;
-    }
-    if (!buyID || !sellID) {
-        appendLog("Trade sem buy_order_id/sell_order_id: o servidor precisa enviar os IDs das ordens para atualizar o cancelamento.");
-        return;
-    }
-    const tradeID = data.id_trade;
-    if (typeof tradeID !== "string" || !tradeID) {
-        appendLog("Trade sem id_trade: não é possível atualizar quantidades com proteção contra duplicatas.");
-        return;
-    }
-    const fingerprint = JSON.stringify([buyID, sellID, data.ticker, quantity, data.price]);
-    if (processedTrades.has(tradeID)) {
-        if (processedTrades.get(tradeID) !== fingerprint) {
-            appendLog(`TradeID ${tradeID} repetido com dados diferentes; evento ignorado.`);
-        }
-        return;
-    }
-    const affected = [];
-    for (const [id, side] of [[buyID, 1], [sellID, 2]]) {
-        const record = ordersById.get(id);
-        if (!record) continue;
-        if (record.order.type !== side || record.order.ticker !== data.ticker ||
-            quantity > record.remaining || record.terminal) {
-            appendLog(`Execução incompatível com a ordem ${id}; confira o estado no servidor.`);
-            return;
-        }
-        affected.push(record);
-    }
-    processedTrades.set(tradeID, fingerprint);
-    for (const record of affected) {
-        record.remaining -= quantity;
-        record.quantityCell.textContent = String(record.remaining);
-        if (record.remaining === 0) {
-            clearCancelTimer(record);
-            record.pending = false;
-            record.cancelRequested = false;
-            record.terminal = "executed";
-            record.state.textContent = "Totalmente executada";
-            record.button.hidden = true;
-            record.button.disabled = true;
-        } else if (record.pending) {
-            record.state.textContent = `Parcialmente executada; aguardando cancelamento de até ${record.remaining}`;
-        } else {
-            record.state.textContent = "Parcialmente executada";
-        }
-    }
-    refreshOrderActions();
+// sessionStorage mantém a sessão ao recarregar a aba.
+function readToken() {
+    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
 }
-
-function refreshOrderActions() {
-    const connected = socket && socket.readyState === WebSocket.OPEN;
-    for (const record of ordersById.values()) {
-        record.button.hidden = Boolean(record.terminal);
-        record.button.disabled = !connected || record.order.id_user !== authenticatedUser || record.pending || Boolean(record.terminal) || record.remaining <= 0;
-    }
-}
-function clearCancelTimer(record) {
-    if (record.timer) clearTimeout(record.timer);
-    record.timer = null;
-}
-function requestCancel(record) {
-    if (record.pending || record.terminal || record.remaining <= 0) return;
-    if (authenticatedUser !== record.order.id_user) {
-        return appendLog("Reconecte com o usuário desta ordem.");
-    }
-    if (!sendPayload({...record.order, quantity: record.remaining, cancel: true})) return;
-    record.pending = true;
-    record.cancelRequested = true;
-    record.state.textContent = "Aguardando cancelamento";
-    record.button.textContent = "Aguardando confirmação...";
-    refreshOrderActions();
-    appendLog(`Cancelamento solicitado para ${record.order.id}. Aguardando confirmação do servidor.`);
-    clearCancelTimer(record);
-    record.timer = setTimeout(() => {
-        record.timer = null;
-        if (record.terminal) return;
-        record.pending = false;
-        record.state.textContent = "Cancelamento sem confirmação";
-        record.button.textContent = "Tentar cancelamento novamente";
-        refreshOrderActions();
-        appendLog(`Sem confirmação para ${record.order.id} após 10 segundos. O estado da ordem no servidor é desconhecido.`);
-    }, 10000);
+function storeToken(value) {
+    token = value;
+    try {
+        if (value) sessionStorage.setItem(TOKEN_KEY, value);
+        else sessionStorage.removeItem(TOKEN_KEY);
+    } catch { /* a sessão segue apenas em memória */ }
 }
 
 function appendLog(message, type = "sys") {
     const p = document.createElement("p");
     p.className = type;
     p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
-    logDiv.appendChild(p);
-    while (logDiv.childElementCount > 500) logDiv.firstElementChild.remove();
-    logDiv.scrollTop = logDiv.scrollHeight;
+    $("log").appendChild(p);
+    while ($("log").childElementCount > 500) $("log").firstElementChild.remove();
+    $("log").scrollTop = $("log").scrollHeight;
 }
-function updateStatus(text, connected = false) {
-    statusSpan.textContent = text;
-    statusSpan.style.color = connected ? "#9ece6a" : "#e0af68";
-    btnConnect.disabled = connecting || socket !== null;
-    btnDisconnect.disabled = !socket;
-    btnSend.disabled = !connected;
-    idUserInput.disabled = connecting || socket !== null;
-    refreshOrderActions();
+
+function updateStatus(text) {
+    const connected = Boolean(socket && socket.readyState === WebSocket.OPEN);
+    $("status").textContent = text;
+    $("status").style.color = connected ? "#9ece6a" : "#e0af68";
+    $("btnSend").disabled = !connected;
+    for (const id of ["btnLogin", "btnRegister"]) $(id).hidden = Boolean(token);
+    $("btnLogout").hidden = !token;
+    $("username").disabled = $("password").disabled = Boolean(token);
+    for (const button of $("orders").querySelectorAll("button")) button.disabled = !connected;
 }
-async function conectar() {
-    if (connecting || socket) return;
-    const userID = idUserInput.value.trim();
-    if (!userID) return appendLog("Preencha o ID do usuário.");
-    connecting = true;
-    updateStatus("Autenticando...");
+
+async function postJSON(path, body) {
+    const response = await fetch(path, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body), signal: AbortSignal.timeout(15000)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    return data;
+}
+
+function credentials() {
+    return {username: $("username").value.trim(), password: $("password").value};
+}
+
+async function login(event) {
+    event.preventDefault();
     try {
-        const loginURL = new URL("/login", baseURL);
-        loginURL.searchParams.set("user_id", userID);
-        const response = await fetch(loginURL, {signal: AbortSignal.timeout(10000)});
-        if (!response.ok) throw new Error(`Login: HTTP ${response.status}`);
-        const {token} = await response.json();
-        if (typeof token !== "string" || !token) throw new Error("Login sem token válido.");
-        const wsURL = new URL("/ws", baseURL);
-        wsURL.protocol = wsURL.protocol === "https:" ? "wss:" : "ws:";
-        wsURL.searchParams.set("token", token);
-        const current = new WebSocket(wsURL);
-        socket = current;
-        authenticatedUser = userID;
-        connecting = false;
-        updateStatus("Conectando...");
-        const timeout = setTimeout(() => {
-            if (current.readyState === WebSocket.CONNECTING) {
-                appendLog("Tempo de conexão esgotado.");
-                current.close();
-            }
-        }, 10000);
-        current.onopen = () => {
-            clearTimeout(timeout);
-            if (socket !== current) return;
-            updateStatus("Conectado ✅", true);
-            appendLog(`Conectado como ${authenticatedUser}.`);
-        };
-        current.onmessage = event => {
-            if (socket !== current) return;
-            // O writePump pode agrupar vários JSONs separados por uma quebra de linha.
-            for (const line of String(event.data).split("\n").filter(x => x.trim())) {
-                try {
-                    const data = JSON.parse(line);
-                    if (data.status === "canceled") {
-                        const record = ordersById.get(data.id);
-                        if (record && !record.terminal) {
-                            clearCancelTimer(record);
-                            record.row.remove();
-                            ordersById.delete(data.id);
-                        }
-                        appendLog(`✅ Cancelamento confirmado: ${data.id}`, "in");
-                    } else if (data.status === "error") {
-                        const record = ordersById.get(data.id);
-                        if (record && record.terminal) {
-                            appendLog(`Resposta recebida para ordem já encerrada ${data.id}: ${data.message}`);
-                        } else if (record && record.cancelRequested) {
-                            clearCancelTimer(record);
-                            record.pending = false;
-                            record.cancelRequested = false;
-                            record.state.textContent = data.message || "Cancelamento recusado";
-                            record.button.textContent = "Solicitar cancelamento";
-                            refreshOrderActions();
-                            appendLog(`❌ Cancelamento não confirmado para ${data.id}: ${data.message}`);
-                        } else {
-                            if (record) {
-                                clearCancelTimer(record);
-                                record.terminal = "rejected";
-                                record.state.textContent = data.message || "Ordem recusada";
-                                refreshOrderActions();
-                            }
-                            appendLog(`❌ Solicitação recusada: ${data.message}`);
-                        }
-                    } else if (data.ticker !== undefined && data.quantity !== undefined && data.price !== undefined) {
-                        applyTrade(data);
-                        appendLog(`🤝 NEGÓCIO: ${data.quantity} ações de ${data.ticker} a ${data.price} | Comprador: ${data.id_buy} → Vendedor: ${data.id_sell}`, "in");
-                    } else {
-                        appendLog("📥 " + line);
-                    }
-                } catch {
-                    appendLog("📥 " + line);
-                }
-            }
-        };
-        current.onerror = () => {
-            if (socket === current) appendLog("Erro no WebSocket. Confira o terminal do motor.");
-        };
-        current.onclose = event => {
-            clearTimeout(timeout);
-            if (socket !== current) return;
-            for (const record of ordersById.values()) {
-                if (record.pending) {
-                    clearCancelTimer(record);
-                    record.pending = false;
-                    record.state.textContent = "Cancelamento sem confirmação";
-                    record.button.textContent = "Tentar cancelamento novamente";
-                    appendLog(`Conexão perdida antes da confirmação de ${record.order.id}. Estado no servidor desconhecido.`);
-                }
-            }
-            socket = null;
-            authenticatedUser = "";
-            updateStatus("Desconectado");
-            appendLog(`Conexão encerrada (código ${event.code}).`);
-        };
+        const data = await postJSON("/login", credentials());
+        storeToken(data.token);
+        $("password").value = "";
+        await resume();
     } catch (err) {
-        connecting = false;
-        updateStatus("Falha na conexão");
-        appendLog(`Não foi possível conectar: ${err.message}. Verifique se o main.go está rodando.`);
+        appendLog(`Não foi possível entrar: ${err.message}`);
     }
 }
-function desconectar() {
-    if (socket) {
-        btnSend.disabled = true;
-        for (const record of ordersById.values()) record.button.disabled = true;
-        socket.close(1000, "Desconexão solicitada");
+
+async function register() {
+    try {
+        await postJSON("/register", credentials());
+        appendLog("Cadastro realizado. Clique em Entrar.", "in");
+    } catch (err) {
+        appendLog(`Não foi possível cadastrar: ${err.message}`);
     }
 }
+
+async function logout() {
+    try {
+        const response = await fetch("/logout", {
+            method: "POST", headers: {Authorization: `Bearer ${token}`},
+            signal: AbortSignal.timeout(10000)
+        });
+        // 401: a sessão já não valia; basta limpar a tela.
+        if (!response.ok && response.status !== 401) throw new Error(`HTTP ${response.status}`);
+        endSession("Sessão encerrada.");
+    } catch (err) {
+        appendLog(`Não foi possível sair: ${err.message}. Tente novamente.`);
+    }
+}
+
+function endSession(message) {
+    storeToken("");
+    userID = "";
+    syncSequence++;
+    clearTimeout(retryTimer);
+    if (socket) socket.close();
+    socket = null;
+    $("account").hidden = true;
+    $("orders").replaceChildren();
+    updateStatus("Desconectado");
+    appendLog(message);
+}
+
+// Consulta o estado no servidor; devolve false se a sessão não vale mais.
+async function syncState() {
+    const sequence = ++syncSequence;
+    const response = await fetch("/session", {
+        headers: {Authorization: `Bearer ${token}`},
+        cache: "no-store", signal: AbortSignal.timeout(10000)
+    });
+    if (response.status === 401) {
+        endSession("Sessão inválida ou expirada. Entre novamente.");
+        return false;
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const state = await response.json();
+    if (sequence === syncSequence) renderState(state);
+    return true;
+}
+
+// Reconhece o usuário no primeiro acesso, ao recarregar e após uma queda.
+async function resume() {
+    clearTimeout(retryTimer);
+    if (!token) return;
+    updateStatus("Conectando...");
+    try {
+        if (await syncState()) openSocket();
+    } catch (err) {
+        scheduleRetry(`Servidor indisponível (${err.message})`);
+    }
+}
+
+function scheduleRetry(reason) {
+    updateStatus("Reconectando...");
+    appendLog(`${reason}. Nova tentativa em ${retryDelay / 1000}s.`);
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(resume, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 10000);
+}
+
+function openSocket() {
+    if (socket) socket.close();
+    const url = new URL("/ws", location.origin);
+    url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+    url.searchParams.set("token", token);
+    const current = new WebSocket(url);
+    socket = current;
+    current.onopen = () => {
+        if (socket !== current) return;
+        retryDelay = 1000;
+        updateStatus("Conectado ✅");
+        appendLog(`Conectado como ${userID}.`);
+    };
+    current.onmessage = event => {
+        if (socket !== current) return;
+        // O writePump pode agrupar vários JSONs separados por uma quebra de linha.
+        for (const line of String(event.data).split("\n").filter(x => x.trim())) {
+            try { handleMessage(JSON.parse(line)); } catch { appendLog("📥 " + line); }
+        }
+    };
+    current.onclose = event => {
+        if (socket !== current) return;
+        socket = null;
+        if (event.code === SESSION_ENDED) endSession(`Sessão encerrada pelo servidor: ${event.reason}.`);
+        else scheduleRetry("Conexão perdida; ordens enviadas sem resposta serão conferidas");
+    };
+}
+
+function handleMessage(data) {
+    if (data.type === "session") {
+        syncSequence++;
+        renderState(data);
+        return;
+    }
+    if (data.status === "accepted") appendLog(`✅ Ordem aceita: ${data.id}`, "in");
+    else if (data.status === "canceled") appendLog(`✅ Cancelamento confirmado: ${data.id}`, "in");
+    else if (data.status === "error") appendLog(`❌ Solicitação recusada: ${data.message}`);
+    else if (data.id_trade) {
+        appendLog(`🤝 NEGÓCIO: ${data.quantity} ações de ${data.ticker} a ${data.price}`, "in");
+        if (data.id_buy !== userID && data.id_sell !== userID) return;
+    } else return;
+    syncState().catch(err => appendLog(`Estado não atualizado: ${err.message}`));
+}
+
+function renderState(state) {
+    userID = state.user_id;
+    $("username").value = userID;
+    $("account").hidden = false;
+    $("cash").textContent = state.cash;
+    $("reservedCash").textContent = state.reserved_cash;
+    $("positions").textContent = Object.entries(state.positions).sort()
+        .map(([ticker, p]) => `${ticker}: ${p.available} + ${p.reserved}`).join(" | ") || "vazia";
+    $("orders").replaceChildren(...state.orders.filter(o => o.quantity > 0).map(orderRow));
+    updateStatus($("status").textContent);
+}
+
+function orderRow(order) {
+    const row = document.createElement("tr");
+    row.title = order.id;
+    const side = order.type === 1 ? "COMPRA" : "VENDA";
+    for (const value of [order.id.substring(0, 8), side, order.ticker, order.quantity, order.price]) {
+        const cell = document.createElement("td");
+        cell.textContent = String(value);
+        row.appendChild(cell);
+    }
+    const button = document.createElement("button");
+    button.textContent = "Cancelar";
+    button.onclick = () => sendPayload({
+        id: order.id, ticker: order.ticker, price: order.price,
+        quantity: order.quantity, type: order.type, cancel: true
+    });
+    row.appendChild(document.createElement("td")).appendChild(button);
+    return row;
+}
+
 function sendPayload(payload) {
     if (!socket || socket.readyState !== WebSocket.OPEN) {
-        appendLog("Conecte antes de enviar ordens.");
+        appendLog("Entre antes de enviar ordens.");
         return false;
     }
-    try {
-        socket.send(JSON.stringify([payload]));
-        return true;
-    } catch (err) {
-        appendLog(`Falha no envio: ${err.message}`);
-        return false;
-    }
+    socket.send(JSON.stringify([payload]));
+    return true;
 }
+
 function sendOrder() {
-    const price = Number(priceInput.value);
-    const quantity = Number(quantityInput.value);
-    const ticker = tickerInput.value.trim().toUpperCase();
-    const type = Number(sideInput.value);
+    const price = Number($("price").value);
+    const quantity = Number($("quantity").value);
+    const ticker = $("ticker").value.trim().toUpperCase();
+    const type = Number($("side").value);
     if (!ticker || !Number.isSafeInteger(price) || price <= 0 ||
-        !Number.isSafeInteger(quantity) || quantity <= 0 || ![1, 2].includes(type)) {
-        return appendLog("Informe ativo, preço e quantidade inteiros positivos e um tipo válido.");
+        !Number.isSafeInteger(quantity) || quantity <= 0) {
+        return appendLog("Informe ativo, preço e quantidade inteiros positivos.");
     }
-    const order = {
-        id: crypto.randomUUID(), id_user: authenticatedUser,
-        ticker, price, quantity, type, cancel: false
-    };
-    if (!sendPayload(order)) return;
-    const side = type === 1 ? "COMPRA" : "VENDA";
-    appendLog(`📤 Enviada: ${side} | ${ticker} | Qtd: ${quantity} | Preço: ${price}`, "out");
-    const row = document.createElement("tr");
-    row.id = `row-${order.id}`;
-    row.title = order.id;
-    for (const value of [order.id.substring(0, 8), side, ticker, quantity, price]) {
-        const td = document.createElement("td");
-        td.textContent = String(value);
-        row.appendChild(td);
+    // randomUUID só existe em HTTPS ou localhost.
+    const id = crypto.randomUUID ? crypto.randomUUID()
+        : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+    if (sendPayload({id, ticker, price, quantity, type, cancel: false})) {
+        appendLog(`📤 Enviada: ${type === 1 ? "COMPRA" : "VENDA"} | ${ticker} | Qtd: ${quantity} | Preço: ${price}`, "out");
     }
-    const action = document.createElement("td");
-    const button = document.createElement("button");
-    button.textContent = "Solicitar cancelamento";
-    const state = document.createElement("td");
-    state.textContent = "Enviada; aceitação não confirmada";
-    row.appendChild(state);
-    const record = {
-        order, row, button, state,
-        quantityCell: row.children[3], remaining: quantity,
-        terminal: "", pending: false, cancelRequested: false, timer: null
-    };
-    ordersById.set(order.id, record);
-    button.onclick = () => requestCancel(record);
-    action.appendChild(button);
-    row.appendChild(action);
-    document.querySelector("#activeOrders tbody").appendChild(row);
-    refreshOrderActions();
 }
-appendLog("Preencha o ID de um usuário cadastrado e clique em Conectar.");
+
+$("authForm").addEventListener("submit", login);
+$("btnRegister").addEventListener("click", register);
+$("btnLogout").addEventListener("click", logout);
+$("btnSend").addEventListener("click", sendOrder);
+updateStatus("Desconectado");
+if (token) resume();
+else appendLog("Cadastre-se ou entre com seu usuário e senha.");
     </script>
 </body>
 </html>
-
-

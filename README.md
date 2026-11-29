@@ -102,6 +102,23 @@ go run ./cmd/random-trader -run-id npc1 -agents 20 -ticker PETR4 -duration 5m
 
 Cada execução gera relatórios (`report.html`, `report.json` e arquivos CSV) em `agent_runs/`. Use `go run ./cmd/random-trader -help` para ver os demais parâmetros. Contas criadas por versões anteriores não têm senha: use um `-run-id` novo.
 
+### Agentes no Docker Compose
+
+Com `AGENT_PASSWORD` preenchida no `.env`:
+
+```bash
+docker compose down
+docker compose --profile agentes up -d --build
+docker compose logs -f agentes_petr4
+docker compose --profile agentes down      # parar tudo
+```
+
+* `agentes_prepare` cria as contas que faltam antes de o motor iniciar. Ao aumentar `AGENT_COUNT`, execute `down` antes do `up`.
+* Cada serviço `agentes_*` opera um ativo com a estratégia `random`. Ao terminar `AGENT_DURATION` (padrão 10m), outra execução começa.
+* `AGENT_COUNT` é a quantidade por ativo (padrão 6, número par).
+* Ordens deixadas por uma execução interrompida são canceladas na seguinte.
+* Ao mudar `TICKERS`, atualize os serviços de agentes no `docker-compose.yml`.
+
 ## Regras do mercado
 
 * **Ativos (Compose):** PETR4, PRIO3, ITUB4 e BBDC4.
