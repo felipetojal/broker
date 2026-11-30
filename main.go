@@ -18,6 +18,7 @@ import (
 
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/auth"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/broker"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/homebroker"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/db"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/engine"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/market"
@@ -241,6 +242,10 @@ func main() {
 
 	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
 	registerOrderStatus(http.DefaultServeMux, authService, pool)
+
+	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
+	registerOrderStatus(http.DefaultServeMux, authService, pool)
+	homebroker.Register(http.DefaultServeMux, authService, pool, um, assets)
 
 	// Configuração do WebSocket
 	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
