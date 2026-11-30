@@ -3,65 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Terminal da Bolsa - WebSocket</title>
+    <title>Home Broker - Terminal da Bolsa</title>
     <style>
-        body { 
-            font-family: 'MesloLGS Nerd Font', monospace, sans-serif; 
-            background-color: #24283b; 
-            color: #c0caf5; 
-            padding: 20px; 
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'MesloLGS Nerd Font', monospace, sans-serif;
+            background-color: #24283b;
+            color: #c0caf5;
+            padding: 20px;
+            max-width: 1280px;
+            margin: 0 auto;
         }
-        #log { 
-            background: #1a1b26; 
-            padding: 15px; 
-            height: 400px; 
-            overflow-y: scroll; 
-            border: 1px solid #414868; 
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
+        h2, h3 { margin: 18px 0 10px; color: #7aa2f7; }
         p { margin: 5px 0; font-size: 14px; }
-        .in { color: #9ece6a; } /* Verde para negócios fechados */
-        .out { color: #7aa2f7; } /* Azul para ordens enviadas */
-        .sys { color: #e0af68; } /* Amarelo para mensagens do sistema */
-        
-        .form-container { 
-            background: #1a1b26; 
-            padding: 15px; 
-            border: 1px solid #414868; 
-            border-radius: 5px; 
-            display: flex; 
-            gap: 10px; 
-            align-items: flex-end; 
-            flex-wrap: wrap; 
+        .in, .pos { color: #9ece6a; }
+        .neg { color: #f7768e; }
+        .out { color: #7aa2f7; }
+        .sys { color: #e0af68; }
+        .muted { color: #787c99; }
+
+        .panel {
+            background: #1a1b26;
+            padding: 15px;
+            border: 1px solid #414868;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .form-container {
+            background: #1a1b26;
+            padding: 15px;
+            border: 1px solid #414868;
+            border-radius: 6px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
         }
         .input-group { display: flex; flex-direction: column; gap: 5px; }
         label { font-size: 12px; color: #7dcfff; font-weight: bold; }
-        input, select, button { 
-            padding: 8px; 
-            border-radius: 4px; 
-            border: 1px solid #414868; 
-            background: #24283b; 
-            color: #c0caf5; 
+        input, select, button {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #414868;
+            background: #24283b;
+            color: #c0caf5;
+            font-family: inherit;
         }
-        input { width: 100px; }
-        input[type="password"], #username { width: 150px; }
-        .form-container, #account { margin-bottom: 15px; }
+        input { width: 110px; }
+        input[type="password"], #username { width: 155px; }
         [hidden] { display: none !important; }
-        button { 
-            cursor: pointer; 
-            background: #7aa2f7; 
-            color: #1a1b26; 
-            font-weight: bold; 
-            padding: 10px 20px; 
-            border: none; 
+        button {
+            cursor: pointer;
+            background: #7aa2f7;
+            color: #1a1b26;
+            font-weight: bold;
+            padding: 9px 16px;
+            border: none;
         }
         button:hover { background: #89b4fa; }
         button:disabled { opacity: .5; cursor: default; }
+        button.secondary {
+            background: #414868;
+            color: #c0caf5;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        button.secondary:hover { background: #565f89; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .card {
+            background: #24283b;
+            border: 1px solid #414868;
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+        .card-label { font-size: 11px; color: #7dcfff; text-transform: uppercase; }
+        .card-value { font-size: 17px; font-weight: bold; margin-top: 4px; }
+        .card-sub { font-size: 11px; color: #787c99; margin-top: 2px; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 16px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .section-header h3 { margin: 0; }
+
+        table {
+            width: 100%;
+            text-align: left;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td { padding: 6px 8px; border-bottom: 1px solid #292e42; }
+        thead tr { border-bottom: 1px solid #414868; color: #7dcfff; }
+        tbody tr.clickable { cursor: pointer; }
+        tbody tr.clickable:hover { background: #292e42; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #292e42;
+        }
+        .badge.open { color: #7aa2f7; }
+        .badge.partial { color: #e0af68; }
+        .badge.filled { color: #9ece6a; }
+        .badge.canceled { color: #f7768e; }
+
+        #log {
+            background: #1a1b26;
+            padding: 15px;
+            height: 220px;
+            overflow-y: scroll;
+            border: 1px solid #414868;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
     </style>
 </head>
 <body>
-    <h2>Terminal da Bolsa - Tempo Real</h2>
+    <h2>Home Broker - Tempo Real</h2>
     <p>Status: <span id="status" style="color: #f7768e; font-weight: bold;">Desconectado</span></p>
 
     <!-- Cadastro, login e logout -->
@@ -79,26 +156,71 @@
         <button id="btnLogout" type="button" hidden>Sair</button>
     </form>
 
-    <!-- Estado da conta, sempre informado pelo servidor -->
-    <section id="account" hidden>
-        <p>Saldo disponível: <strong id="cash"></strong> | Reservado em ordens: <strong id="reservedCash"></strong></p>
-        <p>Carteira (livre + reservado): <strong id="positions"></strong></p>
+    <!-- Painel de patrimônio e carteira -->
+    <section id="account" class="panel" hidden>
+        <div class="section-header">
+            <h3>Patrimônio e Carteira</h3>
+            <button id="btnRefreshAccount" class="secondary" type="button">Atualizar</button>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="card-label">Patrimônio Total</div>
+                <div class="card-value" id="totalEquity">—</div>
+                <div class="card-sub" id="positionsValue">Em ativos: —</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Saldo Disponível</div>
+                <div class="card-value" id="cash">—</div>
+                <div class="card-sub" id="reservedCash">Reservado: —</div>
+            </div>
+            <div class="card">
+                <div class="card-label">PnL Não Realizado</div>
+                <div class="card-value" id="unrealizedPnL">—</div>
+                <div class="card-sub" id="unrealizedPnLPct">—</div>
+            </div>
+            <div class="card">
+                <div class="card-label">PnL Realizado / Total</div>
+                <div class="card-value" id="realizedPnL">—</div>
+                <div class="card-sub" id="totalPnL">Total: —</div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ativo</th>
+                    <th>Livre</th>
+                    <th>Reservado</th>
+                    <th>Total</th>
+                    <th>Preço Médio</th>
+                    <th>Preço Atual</th>
+                    <th>Valor Mercado</th>
+                    <th>Lucro / Prejuízo</th>
+                </tr>
+            </thead>
+            <tbody id="portfolioBody">
+                <tr><td colspan="8" class="muted">Sem posições em carteira.</td></tr>
+            </tbody>
+        </table>
     </section>
 
-    <h3>Mercado</h3>
-    <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 15px;">
-        <thead>
-            <tr style="border-bottom: 1px solid #414868;">
-                <th>Ativo</th><th>Empresa</th><th>Último preço</th><th>Variação</th><th>Volume</th>
-                <th>Melhor compra</th><th>Melhor venda</th>
-            </tr>
-        </thead>
-        <tbody id="assets"><tr><td colspan="7">Carregando...</td></tr></tbody>
-    </table>
+    <!-- Mercado -->
+    <section class="panel">
+        <div class="section-header">
+            <h3>Mercado</h3>
+            <span class="muted" style="font-size: 12px;">Atualização automática a cada 2s</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ativo</th><th>Empresa</th><th>Último preço</th><th>Variação</th><th>Volume</th>
+                    <th>Melhor compra</th><th>Melhor venda</th>
+                </tr>
+            </thead>
+            <tbody id="assets"><tr><td colspan="7">Carregando...</td></tr></tbody>
+        </table>
+    </section>
 
-    <!-- Console de Logs -->
-    <div id="log"></div>
-
+    <!-- Envio de ordem + Livro de ofertas -->
     <div class="form-container">
         <div class="input-group">
             <label for="ticker">Ativo</label>
@@ -122,15 +244,84 @@
         <button id="btnSend" disabled>Enviar Ordem</button>
     </div>
 
-    <h3>Ordens abertas</h3>
-    <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 20px;">
-        <thead>
-            <tr style="border-bottom: 1px solid #414868;">
-                <th>ID</th><th>Tipo</th><th>Ativo</th><th>Qtd no livro</th><th>Preço</th><th>Ação</th>
-            </tr>
-        </thead>
-        <tbody id="orders"></tbody>
-    </table>
+    <section class="panel">
+        <div class="section-header">
+            <h3>Livro de Ofertas — <span id="bookTicker">—</span></h3>
+            <span id="bookMeta" class="muted" style="font-size: 12px;">Selecione um ativo</span>
+        </div>
+        <div class="grid-2">
+            <div>
+                <p class="pos" style="font-weight: bold;">Compras (Bid)</p>
+                <table>
+                    <thead>
+                        <tr><th>Preço (centavos)</th><th>Quantidade</th><th>Ordens</th></tr>
+                    </thead>
+                    <tbody id="bookBids"><tr><td colspan="3" class="muted">Sem ofertas.</td></tr></tbody>
+                </table>
+            </div>
+            <div>
+                <p class="neg" style="font-weight: bold;">Vendas (Ask)</p>
+                <table>
+                    <thead>
+                        <tr><th>Preço (centavos)</th><th>Quantidade</th><th>Ordens</th></tr>
+                    </thead>
+                    <tbody id="bookAsks"><tr><td colspan="3" class="muted">Sem ofertas.</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ordens abertas -->
+    <section class="panel">
+        <div class="section-header">
+            <h3>Ordens Abertas</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Tipo</th><th>Ativo</th><th>Qtd no livro</th><th>Preço (centavos)</th><th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="orders"><tr><td colspan="6" class="muted">Nenhuma ordem aberta.</td></tr></tbody>
+        </table>
+    </section>
+
+    <!-- Históricos do investidor -->
+    <section id="historySection" class="grid-2" hidden>
+        <div class="panel">
+            <div class="section-header">
+                <h3>Histórico de Ordens</h3>
+                <button id="btnRefreshOrders" class="secondary" type="button">Atualizar</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hora</th><th>Ativo</th><th>Tipo</th><th>Preço</th><th>Exec / Rest</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersHistory"><tr><td colspan="6" class="muted">Sem ordens registradas.</td></tr></tbody>
+            </table>
+        </div>
+        <div class="panel">
+            <div class="section-header">
+                <h3>Histórico de Negociações</h3>
+                <button id="btnRefreshTrades" class="secondary" type="button">Atualizar</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hora</th><th>Ativo</th><th>Lado</th><th>Qtd</th><th>Preço</th><th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tradesHistory"><tr><td colspan="6" class="muted">Nenhuma negociação executada.</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Console de Logs -->
+    <h3>Eventos em Tempo Real</h3>
+    <div id="log"></div>
+
     <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -142,6 +333,16 @@ let userID = "";
 let retryTimer = null;
 let retryDelay = 1000;
 let syncSequence = 0;
+
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const fmtMoney = cents => brl.format((Number(cents) || 0) / 100);
+const fmtSignedMoney = cents => `${cents > 0 ? "+" : ""}${fmtMoney(cents)}`;
+const fmtTime = iso => {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "—" : d.toLocaleTimeString("pt-BR");
+};
+const pnlClass = value => value > 0 ? "pos" : value < 0 ? "neg" : "";
 
 // Ordens enviadas e ainda sem resposta do servidor (ID -> descrição).
 const PENDING_KEY = "bolsaPendentes";
@@ -157,32 +358,29 @@ function forgetPending(id) {
     if (pending.delete(id)) storePending();
 }
 
-// Depois de uma queda, pergunta ao servidor o destino de cada ordem sem
-// resposta. Nada é reenviado automaticamente.
 async function checkPending(ids) {
     for (const id of ids) {
         if (!token || !pending.has(id)) continue;
         try {
             const response = await fetch(`/orders/status?id=${encodeURIComponent(id)}`, {
-                headers: {Authorization: `Bearer ${token}`},
+                headers: { Authorization: `Bearer ${token}` },
                 cache: "no-store", signal: AbortSignal.timeout(10000)
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const order = await response.json();
             const result = !order.registered ? "NÃO foi registrada; envie novamente se ainda quiser"
-                : order.canceled ? "foi registrada e depois cancelada"
-                : order.remaining === 0 ? "foi registrada e totalmente executada"
-                : `foi registrada; restam ${order.remaining} no livro`;
+                : order.status === "canceled" ? `foi cancelada (executada: ${order.filled})`
+                : order.status === "filled" ? `foi totalmente executada (${order.filled})`
+                : order.status === "partial" ? `foi parcialmente executada (${order.filled} executadas, ${order.remaining} no livro)`
+                : `está aberta no livro (restam ${order.remaining})`;
             appendLog(`Ordem ${pending.get(id)} ${result}.`, order.registered ? "in" : "sys");
             forgetPending(id);
         } catch (err) {
-            // Continua pendente e é conferida na próxima reconexão.
             appendLog(`Não foi possível conferir uma ordem: ${err.message}`);
         }
     }
 }
 
-// sessionStorage mantém a sessão ao recarregar a aba.
 function readToken() {
     try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
 }
@@ -197,7 +395,7 @@ function storeToken(value) {
 function appendLog(message, type = "sys") {
     const p = document.createElement("p");
     p.className = type;
-    p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+    p.textContent = `[${new Date().toLocaleTimeString("pt-BR")}] ${message}`;
     $("log").appendChild(p);
     while ($("log").childElementCount > 500) $("log").firstElementChild.remove();
     $("log").scrollTop = $("log").scrollHeight;
@@ -214,9 +412,23 @@ function updateStatus(text) {
     for (const button of $("orders").querySelectorAll("button")) button.disabled = !connected;
 }
 
+async function fetchAuthJSON(path) {
+    const response = await fetch(path, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000)
+    });
+    if (response.status === 401) {
+        endSession("Sessão inválida ou expirada. Entre novamente.");
+        return null;
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+}
+
 async function postJSON(path, body) {
     const response = await fetch(path, {
-        method: "POST", headers: {"Content-Type": "application/json"},
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body), signal: AbortSignal.timeout(15000)
     });
     const data = await response.json().catch(() => ({}));
@@ -225,7 +437,7 @@ async function postJSON(path, body) {
 }
 
 function credentials() {
-    return {username: $("username").value.trim(), password: $("password").value};
+    return { username: $("username").value.trim(), password: $("password").value };
 }
 
 async function login(event) {
@@ -252,15 +464,24 @@ async function register() {
 async function logout() {
     try {
         const response = await fetch("/logout", {
-            method: "POST", headers: {Authorization: `Bearer ${token}`},
+            method: "POST", headers: { Authorization: `Bearer ${token}` },
             signal: AbortSignal.timeout(10000)
         });
-        // 401: a sessão já não valia; basta limpar a tela.
         if (!response.ok && response.status !== 401) throw new Error(`HTTP ${response.status}`);
         endSession("Sessão encerrada.");
     } catch (err) {
         appendLog(`Não foi possível sair: ${err.message}. Tente novamente.`);
     }
+}
+
+function emptyRow(cols, text) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = cols;
+    td.className = "muted";
+    td.textContent = text;
+    tr.appendChild(td);
+    return tr;
 }
 
 function endSession(message) {
@@ -273,29 +494,47 @@ function endSession(message) {
     if (socket) socket.close();
     socket = null;
     $("account").hidden = true;
-    $("orders").replaceChildren();
+    $("historySection").hidden = true;
+    $("orders").replaceChildren(emptyRow(6, "Nenhuma ordem aberta."));
+    $("portfolioBody").replaceChildren(emptyRow(8, "Sem posições em carteira."));
+    $("ordersHistory").replaceChildren(emptyRow(6, "Sem ordens registradas."));
+    $("tradesHistory").replaceChildren(emptyRow(6, "Nenhuma negociação executada."));
     updateStatus("Desconectado");
     appendLog(message);
 }
 
-// Consulta o estado no servidor; devolve false se a sessão não vale mais.
 async function syncState() {
     const sequence = ++syncSequence;
-    const response = await fetch("/session", {
-        headers: {Authorization: `Bearer ${token}`},
-        cache: "no-store", signal: AbortSignal.timeout(10000)
-    });
-    if (response.status === 401) {
-        endSession("Sessão inválida ou expirada. Entre novamente.");
-        return false;
-    }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const state = await response.json();
+    const state = await fetchAuthJSON("/session");
+    if (!state) return false;
     if (sequence === syncSequence) renderState(state);
+    await syncHomeBroker();
     return true;
 }
 
-// Reconhece o usuário no primeiro acesso, ao recarregar e após uma queda.
+async function syncHomeBroker() {
+    if (!token) return;
+    await Promise.allSettled([loadPortfolio(), loadOrdersHistory(), loadTradesHistory()]);
+}
+
+async function loadPortfolio() {
+    if (!token) return;
+    const data = await fetchAuthJSON("/portfolio");
+    if (data) renderPortfolio(data);
+}
+
+async function loadOrdersHistory() {
+    if (!token) return;
+    const data = await fetchAuthJSON("/orders/history?limit=50");
+    if (data) renderOrdersHistory(data.orders || []);
+}
+
+async function loadTradesHistory() {
+    if (!token) return;
+    const data = await fetchAuthJSON("/trades/history?limit=50");
+    if (data) renderTradesHistory(data.trades || []);
+}
+
 async function resume() {
     clearTimeout(retryTimer);
     if (!token) return;
@@ -322,19 +561,16 @@ function openSocket() {
     url.searchParams.set("token", token);
     const current = new WebSocket(url);
     socket = current;
-    // Ordens pendentes neste momento foram enviadas por conexões anteriores.
     const unanswered = [...pending.keys()];
     current.onopen = () => {
         if (socket !== current) return;
         retryDelay = 1000;
         updateStatus("Conectado ✅");
         appendLog(`Conectado como ${userID}.`);
-        // Pequena espera para o servidor concluir o que já havia recebido.
         if (unanswered.length) setTimeout(() => checkPending(unanswered), 2000);
     };
     current.onmessage = event => {
         if (socket !== current) return;
-        // O writePump pode agrupar vários JSONs separados por uma quebra de linha.
         for (const line of String(event.data).split("\n").filter(x => x.trim())) {
             try { handleMessage(JSON.parse(line)); } catch { appendLog("📥 " + line); }
         }
@@ -351,6 +587,7 @@ function handleMessage(data) {
     if (data.type === "session") {
         syncSequence++;
         renderState(data);
+        syncHomeBroker().catch(() => {});
         return;
     }
     if (data.status && data.id) forgetPending(data.id);
@@ -359,8 +596,10 @@ function handleMessage(data) {
     else if (data.status === "error") appendLog(`❌ Solicitação recusada: ${data.message}`);
     else if (data.id_trade) {
         appendLog(`🤝 NEGÓCIO: ${data.quantity} ações de ${data.ticker} a ${data.price}`, "in");
+        if (data.ticker === $("ticker").value) loadBook().catch(() => {});
         if (data.id_buy !== userID && data.id_sell !== userID) return;
     } else return;
+    loadBook().catch(() => {});
     syncState().catch(err => appendLog(`Estado não atualizado: ${err.message}`));
 }
 
@@ -368,12 +607,101 @@ function renderState(state) {
     userID = state.user_id;
     $("username").value = userID;
     $("account").hidden = false;
-    $("cash").textContent = state.cash;
-    $("reservedCash").textContent = state.reserved_cash;
-    $("positions").textContent = Object.entries(state.positions).sort()
-        .map(([ticker, p]) => `${ticker}: ${p.available} + ${p.reserved}`).join(" | ") || "vazia";
-    $("orders").replaceChildren(...state.orders.filter(o => o.quantity > 0).map(orderRow));
+    $("historySection").hidden = false;
+    $("cash").textContent = fmtMoney(state.cash);
+    $("reservedCash").textContent = `Reservado: ${fmtMoney(state.reserved_cash)}`;
+    const openOrders = (state.orders || []).filter(o => o.quantity > 0);
+    $("orders").replaceChildren(
+        ...(openOrders.length ? openOrders.map(orderRow) : [emptyRow(6, "Nenhuma ordem aberta.")])
+    );
     updateStatus($("status").textContent);
+}
+
+function renderPortfolio(p) {
+    $("totalEquity").textContent = fmtMoney(p.total_equity);
+    $("positionsValue").textContent = `Em ativos: ${fmtMoney(p.positions_value)}`;
+    $("cash").textContent = fmtMoney(p.cash);
+    $("reservedCash").textContent = `Reservado: ${fmtMoney(p.reserved_cash)}`;
+
+    $("unrealizedPnL").textContent = fmtSignedMoney(p.unrealized_pnl);
+    $("unrealizedPnL").className = `card-value ${pnlClass(p.unrealized_pnl)}`;
+    const pctStr = `${p.unrealized_pnl > 0 ? "+" : ""}${Number(p.unrealized_pnl_pct || 0).toFixed(2)}%`;
+    $("unrealizedPnLPct").textContent = `Sobre custo: ${pctStr}`;
+
+    $("realizedPnL").textContent = fmtSignedMoney(p.realized_pnl);
+    $("realizedPnL").className = `card-value ${pnlClass(p.realized_pnl)}`;
+    $("totalPnL").textContent = `Total: ${fmtSignedMoney(p.total_pnl)}`;
+
+    const positions = p.positions || [];
+    if (!positions.length) {
+        $("portfolioBody").replaceChildren(emptyRow(8, "Sem posições em carteira."));
+        return;
+    }
+    $("portfolioBody").replaceChildren(...positions.map(pos => {
+        const tr = document.createElement("tr");
+        const pnlText = `${fmtSignedMoney(pos.unrealized_pnl)} (${pos.unrealized_pnl > 0 ? "+" : ""}${Number(pos.unrealized_pnl_pct || 0).toFixed(2)}%)`;
+        const cells = [
+            pos.ticker, pos.available, pos.reserved, pos.quantity,
+            fmtMoney(pos.average_price), fmtMoney(pos.market_price),
+            fmtMoney(pos.market_value), pnlText
+        ];
+        cells.forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            if (idx === 7) td.className = pnlClass(pos.unrealized_pnl);
+            tr.appendChild(td);
+        });
+        return tr;
+    }));
+}
+
+function renderOrdersHistory(orders) {
+    if (!orders.length) {
+        $("ordersHistory").replaceChildren(emptyRow(6, "Sem ordens registradas."));
+        return;
+    }
+    const labels = { open: "ABERTA", partial: "PARCIAL", filled: "EXECUTADA", canceled: "CANCELADA" };
+    $("ordersHistory").replaceChildren(...orders.map(o => {
+        const tr = document.createElement("tr");
+        tr.title = o.id;
+        const side = o.type === 1 ? "COMPRA" : "VENDA";
+        const cols = [fmtTime(o.created_at), o.ticker, side, fmtMoney(o.price), `${o.filled} / ${o.remaining}`];
+        for (const val of cols) {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            tr.appendChild(td);
+        }
+        const statusTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `badge ${o.status || ""}`;
+        badge.textContent = labels[o.status] || o.status;
+        statusTd.appendChild(badge);
+        tr.appendChild(statusTd);
+        return tr;
+    }));
+}
+
+function renderTradesHistory(trades) {
+    if (!trades.length) {
+        $("tradesHistory").replaceChildren(emptyRow(6, "Nenhuma negociação executada."));
+        return;
+    }
+    const sideLabel = s => s === "buy" ? "COMPRA" : s === "sell" ? "VENDA" : "AUTO";
+    $("tradesHistory").replaceChildren(...trades.map(t => {
+        const tr = document.createElement("tr");
+        tr.title = t.id;
+        const cols = [
+            fmtTime(t.created_at), t.ticker, sideLabel(t.side),
+            t.quantity, fmtMoney(t.price), fmtMoney(t.total)
+        ];
+        cols.forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            if (idx === 2) td.className = t.side === "buy" ? "pos" : t.side === "sell" ? "neg" : "sys";
+            tr.appendChild(td);
+        });
+        return tr;
+    }));
 }
 
 function orderRow(order) {
@@ -413,24 +741,22 @@ function sendOrder() {
         !Number.isSafeInteger(quantity) || quantity <= 0) {
         return appendLog("Informe ativo, preço e quantidade inteiros positivos.");
     }
-    // randomUUID só existe em HTTPS ou localhost.
     const id = crypto.randomUUID ? crypto.randomUUID()
         : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
-    if (sendPayload({id, ticker, price, quantity, type, cancel: false})) {
+    if (sendPayload({ id, ticker, price, quantity, type, cancel: false })) {
         pending.set(id, `${type === 1 ? "de COMPRA" : "de VENDA"} de ${quantity} ${ticker} a ${price}`);
         storePending();
         appendLog(`📤 Enviada: ${type === 1 ? "COMPRA" : "VENDA"} | ${ticker} | Qtd: ${quantity} | Preço: ${price}`, "out");
     }
 }
 
-// Lista de ativos e cotações, atualizada a cada 2 segundos.
 async function loadAssets() {
     try {
-        const response = await fetch("/market/assets", {cache: "no-store", signal: AbortSignal.timeout(5000)});
+        const response = await fetch("/market/assets", { cache: "no-store", signal: AbortSignal.timeout(5000) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         renderAssets((await response.json()).assets);
     } catch {
-        // Mantém os últimos valores; a próxima consulta tenta novamente.
+        // Mantém os últimos valores.
     } finally {
         setTimeout(loadAssets, 2000);
     }
@@ -438,17 +764,24 @@ async function loadAssets() {
 
 function renderAssets(assets) {
     const select = $("ticker");
+    const previous = select.value;
     const listed = Array.from(select.options, o => o.value).join();
     if (listed !== assets.map(a => a.ticker).join()) {
-        const chosen = select.value;
         select.replaceChildren(...assets.map(a => new Option(a.ticker, a.ticker)));
-        if (assets.some(a => a.ticker === chosen)) select.value = chosen;
+        if (assets.some(a => a.ticker === previous)) select.value = previous;
+        if (select.value !== previous) loadBook().catch(() => {});
     }
     const show = value => value === null ? "—" : String(value);
     $("assets").replaceChildren(...assets.map(a => {
         const change = a.change === null ? "—"
             : `${a.change > 0 ? "+" : ""}${a.change} (${a.change_pct.toFixed(2)}%)`;
         const row = document.createElement("tr");
+        row.className = "clickable";
+        row.title = "Clique para selecionar no livro de ofertas";
+        row.onclick = () => {
+            $("ticker").value = a.ticker;
+            loadBook().catch(() => {});
+        };
         for (const value of [a.ticker, a.name, show(a.last_price), change, a.volume, show(a.bid), show(a.ask)]) {
             row.appendChild(document.createElement("td")).textContent = String(value);
         }
@@ -457,15 +790,67 @@ function renderAssets(assets) {
     }));
 }
 
-// Quando a rede volta, reconecta sem esperar o próximo intervalo.
+async function loadBook() {
+    const ticker = $("ticker").value;
+    if (!ticker) return;
+    try {
+        const response = await fetch(`/market/book?ticker=${encodeURIComponent(ticker)}&limit=10`, {
+            cache: "no-store", signal: AbortSignal.timeout(5000)
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        renderBook(await response.json());
+    } catch {
+        // Mantém o último snapshot visível.
+    }
+}
+
+function renderBook(snap) {
+    $("bookTicker").textContent = snap.ticker || "—";
+    const spread = snap.spread === null || snap.spread === undefined ? "—" : `${snap.spread} centavos`;
+    const mid = snap.mid_price === null || snap.mid_price === undefined ? "—" : fmtMoney(snap.mid_price);
+    $("bookMeta").textContent = `Spread: ${spread} | Mid: ${mid} | Atualizado: ${fmtTime(snap.observed_at)}`;
+
+    const buildRows = (levels, cssClass) => {
+        if (!levels || !levels.length) return [emptyRow(3, "Sem ofertas.")];
+        return levels.map(lv => {
+            const tr = document.createElement("tr");
+            tr.className = "clickable";
+            tr.title = "Clique para usar este preço no formulário";
+            tr.onclick = () => { $("price").value = lv.price; };
+            const values = [`${lv.price} (${fmtMoney(lv.price)})`, lv.quantity, lv.orders];
+            values.forEach((v, idx) => {
+                const td = document.createElement("td");
+                td.textContent = String(v);
+                if (idx === 0) td.className = cssClass;
+                tr.appendChild(td);
+            });
+            return tr;
+        });
+    };
+
+    $("bookBids").replaceChildren(...buildRows(snap.bids, "pos"));
+    $("bookAsks").replaceChildren(...buildRows(snap.asks, "neg"));
+}
+
+async function pollBook() {
+    await loadBook();
+    setTimeout(pollBook, 2000);
+}
+
 window.addEventListener("online", () => { retryDelay = 1000; if (token) resume(); });
 
 $("authForm").addEventListener("submit", login);
 $("btnRegister").addEventListener("click", register);
 $("btnLogout").addEventListener("click", logout);
 $("btnSend").addEventListener("click", sendOrder);
+$("ticker").addEventListener("change", () => loadBook().catch(() => {}));
+$("btnRefreshAccount").addEventListener("click", () => syncHomeBroker().catch(() => {}));
+$("btnRefreshOrders").addEventListener("click", () => loadOrdersHistory().catch(() => {}));
+$("btnRefreshTrades").addEventListener("click", () => loadTradesHistory().catch(() => {}));
+
 updateStatus("Desconectado");
 loadAssets();
+pollBook();
 if (token) resume();
 else appendLog("Cadastre-se ou entre com seu usuário e senha.");
     </script>
