@@ -1,0 +1,329 @@
+{
+  "started": "2026-11-30T14:28:11.904884548-03:00",
+  "server": "http://localhost",
+  "ticker": "PETR4",
+  "duration": "30s",
+  "environment": "linux/amd64, 12 CPUs lógicas, 15.5 GiB de memória, AMD Ryzen 5 5500",
+  "results": [
+    {
+      "users": 5,
+      "rate_per_user": 2,
+      "sending_seconds": 30.00015722,
+      "connect_ms": 1,
+      "sent": 301,
+      "accepted": 301,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 149,
+      "sent_per_second": 10.033280752253338,
+      "accepted_per_second": 10.031398843939133,
+      "trades_per_second": 4.917534390689879,
+      "response": {
+        "count": 301,
+        "mean_ms": 18.997674418604653,
+        "p50_ms": 5.307,
+        "p95_ms": 16.262,
+        "p99_ms": 517.519,
+        "max_ms": 735.293
+      },
+      "trade": {
+        "count": 149,
+        "mean_ms": 1111.6796778523485,
+        "p50_ms": 1300.177,
+        "p95_ms": 1962.819,
+        "p99_ms": 2302.605,
+        "max_ms": 2342.748
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 12,
+          "mean_cpu_percent": 0.6108333333333333,
+          "max_cpu_percent": 0.97,
+          "max_memory_mib": 253.6
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 12,
+          "mean_cpu_percent": 0.06749999999999999,
+          "max_cpu_percent": 0.1,
+          "max_memory_mib": 12.48
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 12,
+          "mean_cpu_percent": 1.3125000000000002,
+          "max_cpu_percent": 2.24,
+          "max_memory_mib": 59.76
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 12,
+          "mean_cpu_percent": 21.0075,
+          "max_cpu_percent": 136.37,
+          "max_memory_mib": 188.4
+        }
+      ],
+      "consistency": "DIVERGENTE: saldo 5000000→4999800, ações 500→502, reservado 0 (outros participantes no ativo?)"
+    },
+    {
+      "users": 20,
+      "rate_per_user": 2,
+      "sending_seconds": 30.000324887,
+      "connect_ms": 12,
+      "sent": 1200,
+      "accepted": 1200,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 600,
+      "sent_per_second": 39.99956682202446,
+      "accepted_per_second": 39.99956682202446,
+      "trades_per_second": 18.877218432953857,
+      "response": {
+        "count": 1200,
+        "mean_ms": 4.7092283333333365,
+        "p50_ms": 4.649,
+        "p95_ms": 7.6,
+        "p99_ms": 20.999,
+        "max_ms": 112.813
+      },
+      "trade": {
+        "count": 600,
+        "mean_ms": 1043.7249883333334,
+        "p50_ms": 1050.86,
+        "p95_ms": 1969.518,
+        "p99_ms": 1986.081,
+        "max_ms": 2052.405
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 12,
+          "mean_cpu_percent": 1.9858333333333331,
+          "max_cpu_percent": 2.92,
+          "max_memory_mib": 254.4
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 12,
+          "mean_cpu_percent": 0.2558333333333333,
+          "max_cpu_percent": 0.4,
+          "max_memory_mib": 13.26
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 12,
+          "mean_cpu_percent": 4.256666666666668,
+          "max_cpu_percent": 7.44,
+          "max_memory_mib": 79.66
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 12,
+          "mean_cpu_percent": 34.20916666666666,
+          "max_cpu_percent": 138.34,
+          "max_memory_mib": 191
+        }
+      ],
+      "consistency": "OK"
+    },
+    {
+      "users": 50,
+      "rate_per_user": 2,
+      "sending_seconds": 30.001142022,
+      "connect_ms": 22,
+      "sent": 3001,
+      "accepted": 3001,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 1282,
+      "sent_per_second": 100.02952546937549,
+      "accepted_per_second": 100.02370223442198,
+      "trades_per_second": 40.85405057871812,
+      "response": {
+        "count": 3001,
+        "mean_ms": 121.32582539153613,
+        "p50_ms": 5.513,
+        "p95_ms": 1167.904,
+        "p99_ms": 1852.349,
+        "max_ms": 2036.337
+      },
+      "trade": {
+        "count": 1282,
+        "mean_ms": 803.770666926677,
+        "p50_ms": 676.067,
+        "p95_ms": 1909.37,
+        "p99_ms": 2438.513,
+        "max_ms": 2682.119
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 12,
+          "mean_cpu_percent": 7.829166666666666,
+          "max_cpu_percent": 11.85,
+          "max_memory_mib": 290.8
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 12,
+          "mean_cpu_percent": 1.501666666666667,
+          "max_cpu_percent": 2.22,
+          "max_memory_mib": 15.61
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 12,
+          "mean_cpu_percent": 16.196666666666665,
+          "max_cpu_percent": 23.11,
+          "max_memory_mib": 95.55
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 12,
+          "mean_cpu_percent": 24.727500000000003,
+          "max_cpu_percent": 154.65,
+          "max_memory_mib": 188.8
+        }
+      ],
+      "consistency": "DIVERGENTE: saldo 49999800→49999700, ações 5002→5003, reservado 0 (outros participantes no ativo?)"
+    },
+    {
+      "users": 100,
+      "rate_per_user": 2,
+      "sending_seconds": 30.00106691,
+      "connect_ms": 25,
+      "sent": 6001,
+      "accepted": 6001,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 1103,
+      "sent_per_second": 200.0262196675325,
+      "accepted_per_second": 106.19981456311103,
+      "trades_per_second": 19.459205698371555,
+      "response": {
+        "count": 6001,
+        "mean_ms": 8263.436629895004,
+        "p50_ms": 4212.331,
+        "p95_ms": 25713.588,
+        "p99_ms": 26363.477,
+        "max_ms": 26505.736
+      },
+      "trade": {
+        "count": 1103,
+        "mean_ms": 4800.717549410698,
+        "p50_ms": 850.512,
+        "p95_ms": 25276.022,
+        "p99_ms": 26505.564,
+        "max_ms": 27110.465
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 20,
+          "mean_cpu_percent": 13.793000000000001,
+          "max_cpu_percent": 25.67,
+          "max_memory_mib": 309
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 20,
+          "mean_cpu_percent": 4.156500000000001,
+          "max_cpu_percent": 10.54,
+          "max_memory_mib": 19.66
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 20,
+          "mean_cpu_percent": 20.374,
+          "max_cpu_percent": 43.98,
+          "max_memory_mib": 116.6
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 20,
+          "mean_cpu_percent": 35.480500000000006,
+          "max_cpu_percent": 151.26,
+          "max_memory_mib": 191.8
+        }
+      ],
+      "consistency": "DIVERGENTE: saldo 99999700→99999600, ações 10003→10004, reservado 0 (outros participantes no ativo?)"
+    },
+    {
+      "users": 100,
+      "rate_per_user": 20,
+      "sending_seconds": 30.000926775,
+      "connect_ms": 13,
+      "sent": 59999,
+      "accepted": 42772,
+      "rejected": 0,
+      "unanswered": 17227,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 21061,
+      "sent_per_second": 1999.904884605019,
+      "accepted_per_second": 129.55165469640286,
+      "trades_per_second": 63.86000013803512,
+      "response": {
+        "count": 42772,
+        "mean_ms": 183216.00876730087,
+        "p50_ms": 188691.153,
+        "p95_ms": 301431.593,
+        "p99_ms": 307416.613,
+        "max_ms": 308767.88
+      },
+      "trade": {
+        "count": 21061,
+        "mean_ms": 184876.32616518682,
+        "p50_ms": 189680.198,
+        "p95_ms": 301641.577,
+        "p99_ms": 307284.751,
+        "max_ms": 308565.4
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 107,
+          "mean_cpu_percent": 9.838130841121489,
+          "max_cpu_percent": 24.83,
+          "max_memory_mib": 291.6
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 107,
+          "mean_cpu_percent": 2.8905607476635526,
+          "max_cpu_percent": 14.39,
+          "max_memory_mib": 19.84
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 107,
+          "mean_cpu_percent": 17.441121495327117,
+          "max_cpu_percent": 33.44,
+          "max_memory_mib": 190.8
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 107,
+          "mean_cpu_percent": 35.8588785046729,
+          "max_cpu_percent": 163.65,
+          "max_memory_mib": 191.9
+        }
+      ],
+      "consistency": "DIVERGENTE: saldo 99999600→99999900, ações 10004→10001, reservado 0 (outros participantes no ativo?)"
+    }
+  ]
+}
