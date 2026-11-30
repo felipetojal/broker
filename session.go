@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/auth"
@@ -17,7 +16,7 @@ import (
 
 // newAuthService lê do ambiente a chave dos tokens, a duração das sessões e o
 // capital entregue a cada novo investidor.
-func newAuthService(pool *pgxpool.Pool, um *user.UserManager) (*auth.Service, error) {
+func newAuthService(pool *pgxpool.Pool, um *user.UserManager, tickers []string) (*auth.Service, error) {
 	ttl, err := time.ParseDuration(envOr("SESSION_TTL", "8h"))
 	if err != nil {
 		return nil, fmt.Errorf("SESSION_TTL inválido: %w", err)
@@ -29,14 +28,6 @@ func newAuthService(pool *pgxpool.Pool, um *user.UserManager) (*auth.Service, er
 	stock, err := strconv.ParseInt(envOr("INITIAL_STOCK", "100"), 10, 64)
 	if err != nil {
 		return nil, fmt.Errorf("INITIAL_STOCK inválido: %w", err)
-	}
-	var tickers []string
-	seen := map[string]bool{}
-	for _, ticker := range strings.Split(envOr("TICKERS", "PETR4"), ",") {
-		if ticker = strings.TrimSpace(ticker); ticker != "" && !seen[ticker] {
-			seen[ticker] = true
-			tickers = append(tickers, ticker)
-		}
 	}
 	return auth.NewService(pool, um, auth.Config{
 		Secret: []byte(os.Getenv("JWT_SECRET")), SessionTTL: ttl,

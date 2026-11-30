@@ -1,0 +1,1 @@
+time,agent,kind,status,order_id,side,price,quantity,reason,trade_id,strategy,baseline_price,observed_price,change_pct,threshold_pct,signal,window_ready

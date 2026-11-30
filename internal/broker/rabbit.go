@@ -120,10 +120,7 @@ func dialRabbitSession(address string) (*rabbitSession, error) {
 }
 
 func NewRabbitMQ() *RabbitMQ {
-	address := os.Getenv("RABBITMQ_URL")
-	if address == "" {
-		address = "amqp://guest:guest@localhost:5672/"
-	}
+	address := addressFromEnv()
 	session, err := dialRabbitSession(address)
 	if err != nil {
 		panic(fmt.Errorf("conectar RabbitMQ: %w", err))
@@ -683,4 +680,22 @@ func (mq *RabbitMQ) Close() error {
 		s.abort()
 	}
 	return nil
+}
+
+// Probe confere se o RabbitMQ de RABBITMQ_URL aceita conexões. Usado antes de
+// NewRabbitMQ para esperar o broker na inicialização.
+func Probe(context.Context) error {
+	session, err := dialRabbitSession(addressFromEnv())
+	if err != nil {
+		return err
+	}
+	session.abort()
+	return nil
+}
+
+func addressFromEnv() string {
+	if address := os.Getenv("RABBITMQ_URL"); address != "" {
+		return address
+	}
+	return "amqp://guest:guest@localhost:5672/"
 }

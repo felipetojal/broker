@@ -72,6 +72,7 @@ func recoveredMotor(t *testing.T, pool *pgxpool.Pool) (*user.UserManager, *engin
 	store := NewOrderStore(pool, um)
 	ex := engine.NewExchange(recoveryBroadcast{}, store)
 	store.Bind(ex)
+	store.SetAssets([]string{"TEST"})
 	pending, err := Recover(context.Background(), pool, um, ex)
 	if err != nil {
 		t.Fatal(err)
@@ -153,13 +154,13 @@ func TestRecoveryPendingPartialAndCancel(t *testing.T) {
 				t.Fatal("execução confirmada ainda pendente")
 			}
 			u := um.Users["buyer"]
-			if u.Saldo != 999820-open*50 || u.SaldoCativo != open*50 || u.Inventory["TEST"] != 4 {
+			if u.Saldo != 999800-open*50 || u.SaldoCativo != open*50 || u.Inventory["TEST"] != 4 {
 				t.Fatalf("saldo/inventário divergente: %+v", u)
 			}
 			if err := um.LiquidarTrade(tr); err != nil {
 				t.Fatalf("redelivery após restart: %v", err)
 			}
-			if u.Saldo != 999820-open*50 || u.Inventory["TEST"] != 4 {
+			if u.Saldo != 999800-open*50 || u.Inventory["TEST"] != 4 {
 				t.Fatal("replay duplicou recursos")
 			}
 			if err := um.LockerPreTrade(*recoveryOrder("sell", "seller", engine.Sell, 45, 1)); err == nil {
@@ -188,5 +189,30 @@ func TestRecoveryJournalRollbackIsAtomic(t *testing.T) {
 	}
 	if qty != 10 || count != 0 {
 		t.Fatalf("transação parcial: qty=%d outbox=%d", qty, count)
+	}
+}
+
+func TestRejectedOrderReservesNothing(t *testing.T) {
+	pool := recoveryDatabase(t)
+	um, _, store, _ := recoveredMotor(t, pool)
+	unknown := recoveryOrder("unknown", "buyer", engine.Buy, 50, 10)
+	unknown.Ticker = "ZZZZ3"
+	for _, o := range []*engine.Order{
+		unknown,
+		recoveryOrder("zero", "buyer", engine.Buy, 0, 10),
+		recoveryOrder("huge", "buyer", engine.Buy, engine.MaxPrice+1, 1),
+		recoveryOrder("broke", "buyer", engine.Buy, 1000000, 2),
+		recoveryOrder("empty", "buyer", engine.Sell, 50, 1),
+	} {
+		if err := store.Submit(o); err == nil {
+			t.Fatalf("ordem %s deveria ser recusada", o.Id)
+		}
+	}
+	var count int
+	if err := pool.QueryRow(context.Background(), `SELECT count(*) FROM orders`).Scan(&count); err != nil {
+		t.Fatal(err)
+	}
+	if count != 0 || um.Users["buyer"].Saldo != 1000000 || um.Users["buyer"].SaldoCativo != 0 || len(um.Reservas) != 0 {
+		t.Fatal("ordem recusada alterou o estado")
 	}
 }

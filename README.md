@@ -57,12 +57,13 @@ docker compose down -v           # parar e APAGAR os dados
 | `DB_URL` | PostgreSQL local, porta 5432 | Conexão com o banco |
 | `RABBITMQ_URL` | RabbitMQ local, porta 5672 | Conexão com a fila |
 | `TICKERS` | `PETR4` | Ativos negociáveis, separados por vírgula |
+| `INITIAL_PRICE` | `100` | Preço de referência de um ativo novo, em centavos |
 | `TRADE_QUEUE` | `bolsa_trades_settlement` | Fila de liquidação |
 | `INITIAL_CASH` | `1000000` | Saldo inicial de novos investidores, em centavos |
 | `INITIAL_STOCK` | `100` | Ações iniciais de cada ativo |
 | `HTTP_ADDR` | `:8080` | Endereço de escuta |
 
-No Compose, `DB_URL`, `RABBITMQ_URL`, `TICKERS` e `TRADE_QUEUE` estão definidos em `docker-compose.yml`. Para mudar `INITIAL_CASH`, `INITIAL_STOCK` ou `HTTP_ADDR`, acrescente a variável ao serviço `motor_p`.
+Os códigos em `TICKERS` têm de 1 a 12 letras ou números. No Compose, `DB_URL`, `RABBITMQ_URL`, `TICKERS` e `TRADE_QUEUE` estão definidos em `docker-compose.yml`. Para mudar `INITIAL_CASH`, `INITIAL_STOCK` ou `HTTP_ADDR`, acrescente a variável ao serviço `motor_p`.
 
 ### Execução sem contêiner para o motor
 
@@ -100,11 +101,11 @@ go run ./cmd/random-trader -run-id npc1 -agents 20 -ticker PETR4 -duration 5m
 | `zscore` | Um agente de reversão por z-score e os demais aleatórios |
 | `mixed` | Metade aleatória e metade com a estratégia de `-signal` (número par, mínimo 4) |
 
-Cada execução gera relatórios (`report.html`, `report.json` e arquivos CSV) em `agent_runs/`. Use `go run ./cmd/random-trader -help` para ver os demais parâmetros. Contas criadas por versões anteriores não têm senha: use um `-run-id` novo.
+Cada execução gera relatórios (`report.html`, `report.json` e arquivos CSV) em `agent_runs/`. Use `go run ./cmd/random-trader -help` para ver os demais parâmetros. Contas criadas por versões anteriores não têm senha: use um `-run-id` novo. O `-ticker` precisa estar em `TICKERS`. Fora do Nginx (`go run .`), acrescente `-server http://localhost:8080` às execuções. Para movimentar vários ativos, rode um processo por ativo, cada um com seu `-run-id`.
 
 ### Agentes no Docker Compose
 
-Com `AGENT_PASSWORD` preenchida no `.env`:
+Com `AGENT_PASSWORD` preenchida no `.env`, o perfil `agentes` sobe a aplicação com um grupo de agentes por ativo:
 
 ```bash
 docker compose down
@@ -113,21 +114,26 @@ docker compose logs -f agentes_petr4
 docker compose --profile agentes down      # parar tudo
 ```
 
-* `agentes_prepare` cria as contas que faltam antes de o motor iniciar. Ao aumentar `AGENT_COUNT`, execute `down` antes do `up`.
-* Cada serviço `agentes_*` opera um ativo com a estratégia `random`. Ao terminar `AGENT_DURATION` (padrão 10m), outra execução começa.
-* `AGENT_COUNT` é a quantidade por ativo (padrão 6, número par).
-* Ordens deixadas por uma execução interrompida são canceladas na seguinte.
-* Ao mudar `TICKERS`, atualize os serviços de agentes no `docker-compose.yml`.
+* `agentes_prepare` cria as contas que faltam antes de o motor iniciar. Por isso, ao ligar os agentes pela primeira vez ou aumentar `AGENT_COUNT`, execute `down` antes do `up`.
+* Cada serviço `agentes_*` opera um ativo com a estratégia `random`; a `mixed` exige contas com saldos iguais e não serve para execuções repetidas. Ao terminar `AGENT_DURATION`, o Compose inicia outra execução.
+* Ordens deixadas por uma execução interrompida são canceladas no início da seguinte.
+* `AGENT_COUNT` é a quantidade por ativo (padrão 6). Com muitos agentes, reduza `AGENT_DURATION`: o programa limita o tamanho de cada execução.
+* Ao mudar `TICKERS`, atualize também os serviços de agentes no `docker-compose.yml`.
+* Os relatórios ficam dentro de cada contêiner: `docker compose cp agentes_petr4:/app/agent_runs ./relatorios-petr4`.
 
 ## Regras do mercado
 
-* **Ativos (Compose):** PETR4, PRIO3, ITUB4 e BBDC4.
+* **Ativos (Compose):** PETR4, PRIO3, ITUB4 e BBDC4, todos virtuais. O catálogo fica na tabela `assets`.
+* **Preço e variação:** o preço atual é o do último negócio; a variação é calculada sobre o preço de referência do ativo (`INITIAL_PRICE` na criação). O volume soma todas as negociações gravadas.
+* **Retirada de um ativo:** ao sair de `TICKERS`, ele deixa de ser listado e não aceita ordens novas. Ordens já abertas podem ser canceladas ou expiram.
 * **Capital inicial:** 1.000.000 centavos e 100 ações de cada ativo.
-* **Ordens:** limitadas, com preço e quantidade inteiros e positivos (tick e lote de 1).
+* **Ordens:** limitadas, com preço e quantidade inteiros de 1 a 1.000.000.000 (tick e lote de 1).
+* **Validação:** antes de reservar recursos, o motor confere ID (1 a 128 letras, números, `.`, `_` ou `-`, nunca repetido), tipo, preço, quantidade e ativo; depois, saldo ou ações disponíveis. A recusa informa o motivo e não altera a conta.
 * **Reserva:** ao enviar uma ordem, o saldo (compra) ou as ações (venda) ficam reservados.
 * **Prioridade:** melhor preço primeiro (maior na compra, menor na venda); no empate, a ordem mais antiga.
 * **Execução:** há negócio quando o preço de compra é maior ou igual ao de venda. Execuções parciais são permitidas.
-* **Preço do negócio:** é sempre o preço da **ordem de venda**. A diferença reservada pelo comprador é devolvida na liquidação.
+* **Preço do negócio:** é o preço da ordem **que já estava no livro** (a mais antiga das duas). Quem chega depois nunca paga mais, nem recebe menos, que o próprio limite. Se o comprador reservou mais que o preço executado, a diferença é devolvida na liquidação.
+* **Mesmo investidor:** o motor não impede que ordens de compra e venda da mesma conta se casem.
 * **Expiração:** ordens abertas há mais de 30 minutos são canceladas e a reserva é devolvida.
 * **Cancelamento:** somente pelo dono da ordem.
 * **Funcionamento:** contínuo, sem horário de abertura ou fechamento.
@@ -181,6 +187,7 @@ flowchart LR
 | `internal/user` | Saldos, carteiras e reservas em memória |
 | `internal/db` | Persistência, diário e recuperação |
 | `internal/broker` | Publicação e consumo no RabbitMQ |
+| `internal/market` | Catálogo de ativos e cotações |
 | `internal/marketview` | Consultas públicas de mercado |
 | `cmd/random-trader`, `internal/agents` | Agentes automatizados |
 
@@ -204,19 +211,21 @@ flowchart LR
 | `GET /session` | `Authorization: Bearer <token>` | Saldo, carteira e ordens abertas do próprio usuário |
 | `POST /logout` | `Authorization: Bearer <token>` | Revoga a sessão e fecha suas conexões |
 | `GET /ws?token=<token>` | token | Conexão em tempo real |
+| `GET /orders/status?id=` | `Authorization: Bearer <token>` | Situação de uma ordem própria |
+| `GET /market/assets` | não | Ativos negociáveis com preço, variação, volume e melhores ofertas |
 | `GET /market/metrics?ticker=` | não | Melhores ofertas e último preço |
 | `GET /market/book?ticker=` | não | Livro agregado por preço |
 | `GET /market/trades?ticker=` | não | Negócios já persistidos |
 
 ### Mensagens do WebSocket
 
-O cliente envia uma lista JSON (até 512 bytes). `type` vale 1 para compra e 2 para venda:
+O cliente envia uma lista JSON (até 4096 bytes). `type` vale 1 para compra e 2 para venda:
 
 ```json
 [{"id": "id-unico", "ticker": "PETR4", "price": 100, "quantity": 10, "type": 1, "cancel": false}]
 ```
 
-Para cancelar, envie os dados da ordem com `"cancel": true`.
+Para cancelar, envie os dados da ordem com `"cancel": true`. Uma mensagem malformada recebe `"status": "error"` e a conexão permanece aberta.
 
 O servidor envia, separadas por quebra de linha:
 
@@ -242,11 +251,12 @@ O servidor envia, separadas por quebra de linha:
 |---|---|
 | Contas e carteiras | `users`, `inventory` |
 | Credenciais e sessões | `auth_credentials`, `auth_sessions` |
+| Ativos | `assets` |
 | Ordens | `orders` |
 | Negócios e histórico | `trades`, `trade_persistence_receipts` |
 | Diário de negócios a liquidar | `matching_outbox` |
 
-Os ativos são configurados pela variável `TICKERS`.
+Os ativos negociáveis são configurados pela variável `TICKERS` e gravados em `assets`.
 
 **Consistência forte no motor:**
 
@@ -261,22 +271,7 @@ Os ativos são configurados pela variável `TICKERS`.
 
 ## Tolerância a falhas
 
-| Falha | Comportamento | Recuperação |
-|---|---|---|
-| Cliente desconecta | A sessão e as ordens continuam válidas | O terminal reconecta e recebe o estado |
-| Cliente lento | É desconectado quando sua fila enche | Reconecta normalmente |
-| RabbitMQ indisponível | Novas ordens são recusadas | Reconexão automática |
-| PostgreSQL indisponível | O motor encerra para não divergir do banco | Subir o banco e executar `docker compose up -d motor_p` |
-| Motor cai | O estado permanece no PostgreSQL | No início, reconstrói reservas e livro e republica os negócios pendentes |
-
-### Roteiro de demonstração de falha
-
-1. Conecte dois investidores e deixe uma ordem aberta.
-2. Execute `docker compose stop rabbitmq` e envie uma ordem: ela deve ser recusada.
-3. Execute `docker compose start rabbitmq` e acompanhe a reconexão com `docker compose logs -f motor_p`.
-4. Envie a contraparte e confira o negócio, o saldo e a carteira.
-
-Na apresentação, explique o componente que falhou, o impacto esperado, a detecção, a reação, o estado preservado e a recuperação.
+O comportamento em cada falha, o destino das ordens e o roteiro de demonstração estão em [docs/tolerancia-a-falhas.md](docs/tolerancia-a-falhas.md).
 
 ## Observabilidade
 
@@ -298,13 +293,11 @@ Para carga, execute os agentes com `-agents 5`, `20`, `50` e `100`, preparando u
 ## Limitações conhecidas
 
 * O terminal não mostra patrimônio total, preço médio, lucro/prejuízo nem histórico do investidor.
-* O motor aceita ordens para ativos fora de `TICKERS`.
 * Há uma única instância do motor, sem replicação.
 * Não há métricas do sistema nem rastreamento de cada ordem nos logs.
 * Não há TLS; o token do WebSocket vai na URL (o Nginx não registra os parâmetros).
 * O cadastro é aberto e não há limite de tentativas de login.
 * As senhas do PostgreSQL e do RabbitMQ no Compose são apenas para desenvolvimento.
-* O motor não tem política de reinício automático no Compose.
 * `docker-compose.stress.yml` depende de um arquivo ausente no repositório.
 * `db/init.sql` é um modelo anterior e não é usado.
 * Eventos econômicos e ranking não foram implementados.

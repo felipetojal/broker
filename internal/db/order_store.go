@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"sync"
 	"time"
 
@@ -24,6 +25,18 @@ type OrderStore struct {
 	mu       sync.Mutex
 	failures chan error
 	stopped  error // guarded by mu for admission; fail only sends to channel.
+	assets   map[string]bool
+}
+
+// SetAssets define os ativos que aceitam ordens novas. Sem essa chamada,
+// nenhuma ordem é aceita. Cancelamentos não dependem da lista.
+func (s *OrderStore) SetAssets(tickers []string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.assets = make(map[string]bool, len(tickers))
+	for _, ticker := range tickers {
+		s.assets[ticker] = true
+	}
 }
 
 func NewOrderStore(pool *pgxpool.Pool, um *user.UserManager) *OrderStore {
@@ -51,8 +64,12 @@ func (s *OrderStore) Submit(o *engine.Order) error {
 	if s.stopped != nil {
 		return s.stopped
 	}
-	if o == nil {
-		return errors.New("ordem nula")
+	// Toda a validação acontece antes de reservar saldo ou ativos.
+	if err := engine.DefaultRules.ValidateOrder(o); err != nil {
+		return err
+	}
+	if !s.assets[o.Ticker] {
+		return fmt.Errorf("ativo não negociável: %q", o.Ticker)
 	}
 	if ready, ok := s.ex.Broadcaster.(interface{ Ready() bool }); ok && !ready.Ready() {
 		return errors.New("RabbitMQ indisponível; tente novamente com outro ID")
@@ -61,10 +78,6 @@ func (s *OrderStore) Submit(o *engine.Order) error {
 	o.IsCanceled = false
 	if err := s.um.LockerPreTrade(*o); err != nil {
 		return err
-	}
-
-	if err := engine.DefaultRules.Validade(o.Price, o.Quantity); err != nil {
-		return errors.New("Quantidade ou preco invalidos")
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -82,7 +95,8 @@ func (s *OrderStore) Submit(o *engine.Order) error {
 			s.stopped = s.fail(undo)
 			return s.stopped
 		}
-		return fmt.Errorf("ordem não persistida: %w", err)
+		log.Printf("ordem %s não persistida: %v", o.Id, err)
+		return errors.New("ordem não registrada; confira se o ID já foi usado")
 	}
 	// Once persisted, any RAM/matching failure is fatal. The order remains
 	// recoverable; do not delete it or tell the client it was never accepted.

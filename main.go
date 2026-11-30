@@ -11,6 +11,7 @@ import (
 	_ "net/http/pprof"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -19,6 +20,7 @@ import (
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/broker"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/db"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/engine"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/market"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/testkit"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/user"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/ws"
@@ -40,18 +42,28 @@ func main() {
 		log.Fatalf("Falha ao conectar ao postgres: %v\n", err)
 	}
 
-	if err := pool.Ping(context.Background()); err != nil {
-		log.Fatalf("Erro bando de dados: %v", err)
-	}
-
 	defer pool.Close()
+
+	// Espera as dependências; Ctrl+C ou SIGTERM interrompe a espera.
+	startCtx, stopStart := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	for _, dependency := range []struct {
+		name  string
+		check func(context.Context) error
+	}{{"PostgreSQL", pool.Ping}, {"RabbitMQ", broker.Probe}} {
+		if err := waitFor(startCtx, dependency.name, dependency.check); err != nil {
+			log.Printf("Inicialização interrompida: %v", err)
+			stopStart()
+			return
+		}
+	}
+	stopStart()
 
 	tradeChan := make(chan db.PersistRequest, 100)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	bootCtx, bootCancel := context.WithTimeout(ctx, 30*time.Second)
+	bootCtx, bootCancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer bootCancel()
 	lease, err := db.AcquireMotorLease(bootCtx, dbUrl)
 	if err != nil {
@@ -81,6 +93,18 @@ func main() {
 	if err := auth.EnsureSchema(bootCtx, pool); err != nil {
 		log.Fatal(err)
 	}
+	tickers, err := market.ParseTickers(envOr("TICKERS", "PETR4"))
+	if err != nil {
+		log.Fatalf("TICKERS: %v", err)
+	}
+	referencePrice, err := strconv.ParseInt(envOr("INITIAL_PRICE", strconv.Itoa(market.DefaultReferencePrice)), 10, 64)
+	if err != nil {
+		log.Fatalf("INITIAL_PRICE inválido: %v", err)
+	}
+	assets, err := market.Sync(bootCtx, pool, tickers, referencePrice)
+	if err != nil {
+		log.Fatalf("catálogo de ativos: %v", err)
+	}
 	worker := db.NewBatchWorker(pool, 100)
 	workerDone := make(chan struct{})
 	go func() {
@@ -100,7 +124,7 @@ func main() {
 	hub := ws.NewHub()
 	go hub.Run()
 	um := &user.UserManager{Users: make(map[string]*user.User)}
-	authService, err := newAuthService(pool, um)
+	authService, err := newAuthService(pool, um, tickers)
 	if err != nil {
 		log.Fatalf("autenticação: %v", err)
 	}
@@ -110,6 +134,8 @@ func main() {
 	marketview.Register(http.DefaultServeMux, ex, pool)
 
 	store.Bind(ex)
+	store.SetAssets(tickers)
+	market.Register(http.DefaultServeMux, ex, pool, assets)
 	go func() {
 		if err := <-store.Errors(); err != nil {
 			log.Fatalf("motor interrompido para preservar recovery: %v", err)
@@ -120,13 +146,13 @@ func main() {
 		log.Fatalf("recovery abortado: %v", err)
 	}
 
-	ativos := os.Getenv("TICKERS")
-	if ativos == "" {
-		ativos = "PETR4"
+	routing, err := market.RoutingTickers(bootCtx, pool, tickers)
+	if err != nil {
+		log.Fatalf("ativos com pendências: %v", err)
 	}
-	log.Printf("Motor configurado para os ativos: %s", ativos)
+	log.Printf("Motor configurado para os ativos: %s", strings.Join(tickers, ","))
 
-	if err := rabbit.StartConsumer(hub, tradeChan, um, ativos); err != nil {
+	if err := rabbit.StartConsumer(hub, tradeChan, um, strings.Join(routing, ",")); err != nil {
 		log.Fatalf("nao foi possivel iniciar o consumer: %v", err)
 	}
 
@@ -214,6 +240,7 @@ func main() {
 	testkit.Register(um, ex)
 
 	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
+	registerOrderStatus(http.DefaultServeMux, authService, pool)
 
 	// Configuração do WebSocket
 	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {

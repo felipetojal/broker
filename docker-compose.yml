@@ -19,6 +19,7 @@ x-agente: &agente
 services:
   postgres:
     image: postgres:15-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -63,6 +64,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management-alpine
+    restart: unless-stopped
     hostname: rabbitmq
     ports:
       - "5673:5672"
@@ -78,6 +80,9 @@ services:
 
   motor_p:
     build: .
+    # Se o motor encerrar por falha, o Docker o inicia de novo e ele
+    # reconstrói o estado a partir do PostgreSQL.
+    restart: unless-stopped
     image: bolsa-app
     depends_on:
       agentes_prepare:
@@ -94,6 +99,7 @@ services:
       - DB_URL=postgres://postgres:postgres@postgres:5432/Bolsa
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
       - TICKERS=PETR4,PRIO3,ITUB4,BBDC4
+      - INITIAL_PRICE=${INITIAL_PRICE:-100}
       - TRADE_QUEUE=bolsa_trades_petroleo
       # Chave dos tokens: definida no arquivo .env (veja .env.example).
       - JWT_SECRET=${JWT_SECRET:?defina JWT_SECRET no arquivo .env}
@@ -142,6 +148,7 @@ services:
 
   nginx:
     image: nginx:alpine
+    restart: unless-stopped
     ports:
       - "80:80"
     volumes:

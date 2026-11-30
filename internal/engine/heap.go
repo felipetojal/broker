@@ -36,6 +36,7 @@ func (pq OrderPriorityQueue) Swap(i , j int){
 
 func (pq *OrderPriorityQueue) Push(x interface{}) {
 	item := x.(*Order)
+	item.Index = len(*pq)
 	*pq = append(*pq, item)
 }
 
@@ -43,6 +44,7 @@ func (pq *OrderPriorityQueue) Pop() interface{} {
 	old := *pq
 	n := len(*pq)
 	item := old[n-1]
+	item.Index = -1
 	old[n-1]=nil
 	*pq = old[0:n-1]
 	return item

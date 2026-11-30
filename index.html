@@ -85,13 +85,24 @@
         <p>Carteira (livre + reservado): <strong id="positions"></strong></p>
     </section>
 
+    <h3>Mercado</h3>
+    <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 15px;">
+        <thead>
+            <tr style="border-bottom: 1px solid #414868;">
+                <th>Ativo</th><th>Empresa</th><th>Último preço</th><th>Variação</th><th>Volume</th>
+                <th>Melhor compra</th><th>Melhor venda</th>
+            </tr>
+        </thead>
+        <tbody id="assets"><tr><td colspan="7">Carregando...</td></tr></tbody>
+    </table>
+
     <!-- Console de Logs -->
     <div id="log"></div>
 
     <div class="form-container">
         <div class="input-group">
-            <label for="ticker">Ação (Ticker)</label>
-            <input type="text" id="ticker" value="PETR4" style="text-transform: uppercase;">
+            <label for="ticker">Ativo</label>
+            <select id="ticker"></select>
         </div>
         <div class="input-group">
             <label for="price">Preço (centavos)</label>
@@ -131,6 +142,45 @@ let userID = "";
 let retryTimer = null;
 let retryDelay = 1000;
 let syncSequence = 0;
+
+// Ordens enviadas e ainda sem resposta do servidor (ID -> descrição).
+const PENDING_KEY = "bolsaPendentes";
+const pending = new Map(readPending());
+
+function readPending() {
+    try { return JSON.parse(sessionStorage.getItem(PENDING_KEY)) || []; } catch { return []; }
+}
+function storePending() {
+    try { sessionStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch { /* só em memória */ }
+}
+function forgetPending(id) {
+    if (pending.delete(id)) storePending();
+}
+
+// Depois de uma queda, pergunta ao servidor o destino de cada ordem sem
+// resposta. Nada é reenviado automaticamente.
+async function checkPending(ids) {
+    for (const id of ids) {
+        if (!token || !pending.has(id)) continue;
+        try {
+            const response = await fetch(`/orders/status?id=${encodeURIComponent(id)}`, {
+                headers: {Authorization: `Bearer ${token}`},
+                cache: "no-store", signal: AbortSignal.timeout(10000)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const order = await response.json();
+            const result = !order.registered ? "NÃO foi registrada; envie novamente se ainda quiser"
+                : order.canceled ? "foi registrada e depois cancelada"
+                : order.remaining === 0 ? "foi registrada e totalmente executada"
+                : `foi registrada; restam ${order.remaining} no livro`;
+            appendLog(`Ordem ${pending.get(id)} ${result}.`, order.registered ? "in" : "sys");
+            forgetPending(id);
+        } catch (err) {
+            // Continua pendente e é conferida na próxima reconexão.
+            appendLog(`Não foi possível conferir uma ordem: ${err.message}`);
+        }
+    }
+}
 
 // sessionStorage mantém a sessão ao recarregar a aba.
 function readToken() {
@@ -215,6 +265,8 @@ async function logout() {
 
 function endSession(message) {
     storeToken("");
+    pending.clear();
+    storePending();
     userID = "";
     syncSequence++;
     clearTimeout(retryTimer);
@@ -270,11 +322,15 @@ function openSocket() {
     url.searchParams.set("token", token);
     const current = new WebSocket(url);
     socket = current;
+    // Ordens pendentes neste momento foram enviadas por conexões anteriores.
+    const unanswered = [...pending.keys()];
     current.onopen = () => {
         if (socket !== current) return;
         retryDelay = 1000;
         updateStatus("Conectado ✅");
         appendLog(`Conectado como ${userID}.`);
+        // Pequena espera para o servidor concluir o que já havia recebido.
+        if (unanswered.length) setTimeout(() => checkPending(unanswered), 2000);
     };
     current.onmessage = event => {
         if (socket !== current) return;
@@ -297,6 +353,7 @@ function handleMessage(data) {
         renderState(data);
         return;
     }
+    if (data.status && data.id) forgetPending(data.id);
     if (data.status === "accepted") appendLog(`✅ Ordem aceita: ${data.id}`, "in");
     else if (data.status === "canceled") appendLog(`✅ Cancelamento confirmado: ${data.id}`, "in");
     else if (data.status === "error") appendLog(`❌ Solicitação recusada: ${data.message}`);
@@ -350,7 +407,7 @@ function sendPayload(payload) {
 function sendOrder() {
     const price = Number($("price").value);
     const quantity = Number($("quantity").value);
-    const ticker = $("ticker").value.trim().toUpperCase();
+    const ticker = $("ticker").value;
     const type = Number($("side").value);
     if (!ticker || !Number.isSafeInteger(price) || price <= 0 ||
         !Number.isSafeInteger(quantity) || quantity <= 0) {
@@ -360,15 +417,55 @@ function sendOrder() {
     const id = crypto.randomUUID ? crypto.randomUUID()
         : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
     if (sendPayload({id, ticker, price, quantity, type, cancel: false})) {
+        pending.set(id, `${type === 1 ? "de COMPRA" : "de VENDA"} de ${quantity} ${ticker} a ${price}`);
+        storePending();
         appendLog(`📤 Enviada: ${type === 1 ? "COMPRA" : "VENDA"} | ${ticker} | Qtd: ${quantity} | Preço: ${price}`, "out");
     }
 }
+
+// Lista de ativos e cotações, atualizada a cada 2 segundos.
+async function loadAssets() {
+    try {
+        const response = await fetch("/market/assets", {cache: "no-store", signal: AbortSignal.timeout(5000)});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        renderAssets((await response.json()).assets);
+    } catch {
+        // Mantém os últimos valores; a próxima consulta tenta novamente.
+    } finally {
+        setTimeout(loadAssets, 2000);
+    }
+}
+
+function renderAssets(assets) {
+    const select = $("ticker");
+    const listed = Array.from(select.options, o => o.value).join();
+    if (listed !== assets.map(a => a.ticker).join()) {
+        const chosen = select.value;
+        select.replaceChildren(...assets.map(a => new Option(a.ticker, a.ticker)));
+        if (assets.some(a => a.ticker === chosen)) select.value = chosen;
+    }
+    const show = value => value === null ? "—" : String(value);
+    $("assets").replaceChildren(...assets.map(a => {
+        const change = a.change === null ? "—"
+            : `${a.change > 0 ? "+" : ""}${a.change} (${a.change_pct.toFixed(2)}%)`;
+        const row = document.createElement("tr");
+        for (const value of [a.ticker, a.name, show(a.last_price), change, a.volume, show(a.bid), show(a.ask)]) {
+            row.appendChild(document.createElement("td")).textContent = String(value);
+        }
+        if (a.change) row.children[3].style.color = a.change > 0 ? "#9ece6a" : "#f7768e";
+        return row;
+    }));
+}
+
+// Quando a rede volta, reconecta sem esperar o próximo intervalo.
+window.addEventListener("online", () => { retryDelay = 1000; if (token) resume(); });
 
 $("authForm").addEventListener("submit", login);
 $("btnRegister").addEventListener("click", register);
 $("btnLogout").addEventListener("click", logout);
 $("btnSend").addEventListener("click", sendOrder);
 updateStatus("Desconectado");
+loadAssets();
 if (token) resume();
 else appendLog("Cadastre-se ou entre com seu usuário e senha.");
     </script>

@@ -17,7 +17,7 @@ const (
 	writeWait      = 10 * time.Second
 	pongWait       = 60 * time.Second
 	pingPeriord    = (pongWait * 9) / 10
-	maxMessageSize = 512
+	maxMessageSize = 4096
 
 	// closeSessionEnded avisa o cliente de que precisa fazer login novamente.
 	closeSessionEnded = 4001
@@ -120,8 +120,11 @@ func (c *Client) readPump() {
 		var orders []engine.Order
 		er := json.Unmarshal(message, &orders)
 		if er != nil {
-			log.Printf("Error: %v", er)
-			break
+			// Mensagem malformada é recusada sem derrubar a conexão.
+			payload, _ := json.Marshal(map[string]string{"status": "error",
+				"message": "mensagem inválida: envie uma lista JSON de ordens com preço e quantidade inteiros"})
+			c.reply(payload)
+			continue
 		}
 
 		for _, order := range orders {

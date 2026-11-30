@@ -108,8 +108,22 @@ func (ob *OrderBook) CancellOrder(ord *Order) *Order {
 
 	o.IsCanceled = true
 	delete(ob.Orders, o.Id)
+	ob.removeFromQueue(o)
 	canceled := *o
 	return &canceled
+}
+
+// Retira da fila de prioridade uma ordem cancelada, em qualquer posição.
+// Chamado somente sob o lock do livro.
+func (ob *OrderBook) removeFromQueue(o *Order) {
+	var queue heap.Interface = &ob.BuyPQ
+	orders := ob.BuyPQ.OrderPriorityQueue
+	if o.OrderSide == Sell {
+		queue, orders = &ob.SellPQ, ob.SellPQ.OrderPriorityQueue
+	}
+	if i := o.Index; i >= 0 && i < len(orders) && orders[i] == o {
+		heap.Remove(queue, i)
+	}
 }
 
 func (ob *OrderBook) broadcastTrade(t Trade) {
@@ -127,14 +141,22 @@ func (ob *OrderBook) broadcastTrade(t Trade) {
 
 }
 
+// CreateTrade executa ao preço da ordem que já estava no livro (a de menor
+// sequência). Quem chega depois recebe esse preço, nunca pior que o seu limite.
+// PriceSell é o preço da execução; PriceBuy, o limite do comprador, usado para
+// liberar a reserva.
 func CreateTrade(topBuy *Order, topSell *Order, quantity int64) Trade {
+	price := topSell.Price
+	if topBuy.In < topSell.In {
+		price = topBuy.Price
+	}
 	return Trade{
 		IdTrade:      rand.Text(),
 		IdBuyOrder:   topBuy.Id,
 		IdSellOrder:  topSell.Id,
 		IdBuy:        topBuy.IdUser,
 		IdSell:       topSell.IdUser,
-		PriceSell:    topSell.Price,
+		PriceSell:    price,
 		QuantitySell: quantity,
 		PriceBuy:     topBuy.Price,
 		Ticker:       topSell.Ticker,
@@ -214,6 +236,7 @@ func (ob *OrderBook) CancelDurable(ord *Order, before func(*Order) error) (*Orde
 	}
 	o.IsCanceled = true
 	delete(ob.Orders, o.Id)
+	ob.removeFromQueue(o)
 	copy := *o
 	return &copy, nil
 }
