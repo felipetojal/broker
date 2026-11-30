@@ -6,6 +6,8 @@ Simulador de bolsa de valores multiplayer, desenvolvido para a disciplina de Sis
 
 * Luiz Felipe Tojal Gomes Corumba
 * Lucas Dantas Vasconcelos
+* Gabriel Almeida Mota Bomfim
+* Pedro Caldas de Souza Lucas Marques
 
 ## Sumário
 
