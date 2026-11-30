@@ -184,7 +184,7 @@ func (s *OrderStore) RegistrarExecucao(t engine.Trade) error {
 	}{
 		{t.IdBuyOrder, t.IdBuy, engine.Buy}, {t.IdSellOrder, t.IdSell, engine.Sell},
 	} {
-		if err := execOne(ctx, tx, `UPDATE orders SET quantity=quantity-$1
+		if err := execOne(ctx, tx, `UPDATE orders SET quantity=quantity-$1, filled_quantity=filled_quantity+$1
             WHERE id=$2 AND id_user=$3 AND ticker=$4 AND order_side=$5
             AND quantity >= $1 AND is_canceled=FALSE`,
 			t.QuantitySell, v.id, v.user, t.Ticker, int16(v.side)); err != nil {
