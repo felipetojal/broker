@@ -20,7 +20,9 @@ type orderStatus struct {
 	ID         string `json:"id"`
 	Registered bool   `json:"registered"`
 	Remaining  int64  `json:"remaining"`
+	Filled     int64  `json:"filled"`
 	Canceled   bool   `json:"canceled"`
+	Status     string `json:"status"`
 }
 
 // registerOrderStatus publica GET /orders/status?id=, usado depois de uma queda
@@ -44,8 +46,10 @@ func registerOrderStatus(mux *http.ServeMux, service *auth.Service, pool *pgxpoo
 		}
 		status := orderStatus{ID: r.URL.Query().Get("id")}
 		if err == nil {
-			err = pool.QueryRow(ctx, `SELECT quantity,is_canceled FROM orders WHERE id=$1 AND id_user=$2`,
-				status.ID, session.UserID).Scan(&status.Remaining, &status.Canceled)
+			err = pool.QueryRow(ctx,
+				`SELECT quantity, filled_quantity, is_canceled FROM orders WHERE id=$1 AND id_user=$2`,
+				status.ID, session.UserID,
+			).Scan(&status.Remaining, &status.Filled, &status.Canceled)
 			status.Registered = err == nil
 			if errors.Is(err, pgx.ErrNoRows) {
 				err = nil
@@ -56,7 +60,23 @@ func registerOrderStatus(mux *http.ServeMux, service *auth.Service, pool *pgxpoo
 			http.Error(w, "Consulta indisponível", http.StatusServiceUnavailable)
 			return
 		}
+		status.Status = deriveOrderStatus(status.Registered, status.Canceled, status.Remaining, status.Filled)
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(status)
 	})
+}
+func deriveOrderStatus(registered, canceled bool, remaining, filled int64) string {
+	if !registered {
+		return "not_found"
+	}
+	if canceled {
+		return "canceled"
+	}
+	if remaining == 0 {
+		return "filled"
+	}
+	if filled > 0 {
+		return "partial"
+	}
+	return "open"
 }
