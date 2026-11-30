@@ -116,6 +116,7 @@ func (c *Client) readPump() {
 			}
 			break
 		}
+		c.conn.SetReadDeadline(time.Now().Add(pongWait))
 		message = bytes.TrimSpace(bytes.Replace(message, newline, space, -1))
 		var orders []engine.Order
 		er := json.Unmarshal(message, &orders)
