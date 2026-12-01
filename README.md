@@ -277,7 +277,43 @@ O comportamento em cada falha, o destino das ordens e o roteiro de demonstraçã
 
 ## Observabilidade
 
-O motor registra em texto os eventos de inicialização, recuperação, autenticação e falhas de comunicação. Os logs não incluem senhas nem tokens. As métricas disponíveis são as de mercado (`/market/*`).
+Em http://localhost/metrics, o motor expõe um retrato JSON do processo: tempo de atividade em segundos, heap em bytes, goroutines e ciclos de GC. Os contadores de ordens admitidas, cancelamentos (incluindo expiração) e negócios casados começam em zero a cada inicialização.
+
+Para acompanhar uma ordem, copie o ID completo da mensagem **Ordem aceita** no terminal do investidor e filtre os logs:
+
+~~~bash
+id='ID-DA-ORDEM'
+docker compose logs --no-color --no-log-prefix motor_p | grep -F -- "\"$id\""
+~~~
+
+Os eventos JSON incluem horário, etapa e ativo. Uma ordem recebida gera **received**; após a gravação surge **admitted**. Um casamento confirmado no banco gera **matched**, com os IDs da compra, da venda e do negócio. **published** confirma a publicação no RabbitMQ, e **settlement_confirmed** confirma a persistência da liquidação. Reentregas podem repetir confirmações do mesmo negócio. Falhas de solicitação ou de lote aparecem como **request_error** ou **settlement_error**.
+
+Cancelamentos usam **cancel_requested** e **canceled**; uma expiração bem-sucedida também gera **expired**. Ordens abertas reconstruídas na inicialização geram **restored**. A consulta histórica depende da retenção dos logs do contêiner.
+
+### Prometheus
+
+1. Na raiz do projeto, suba o motor e o serviço de monitoramento:
+
+   ~~~bash
+   docker compose --profile monitoring up -d --build
+   ~~~
+
+2. Abra http://localhost:9090/targets. O alvo **broker** deve aparecer como **UP**. O arquivo de configuração em **monitoring/prometheus.yml** define uma coleta a cada 5 segundos, com tempo limite de 4 segundos. Dentro da rede do Compose, o Prometheus acessa **http://nginx:80/metrics/prometheus**. O Nginx encaminha a requisição ao motor. Para inspecionar uma amostra pelo navegador, abra http://localhost/metrics/prometheus. A versão JSON está em http://localhost/metrics.
+
+3. Em http://localhost:9090, execute as consultas abaixo. Use a visualização de gráfico para acompanhar mudanças ao longo do tempo.
+
+   | Consulta PromQL | Interpretação |
+   |---|---|
+   | `up{job="broker"}` | 1 se a última coleta teve sucesso, 0 se falhou. |
+   | `broker_orders_admitted_total` | Ordens admitidas desde a inicialização do motor. |
+   | `broker_trades_matched_total` | Negócios casados desde a inicialização do motor. |
+   | `broker_heap_objects_bytes` | Memória ocupada por objetos do heap, em bytes. |
+
+4. Para conferir o fluxo, observe a contagem de ordens, envie uma ordem no terminal e aguarde a próxima coleta. O volume **prometheus_data** guarda as amostras entre reinicializações. Para parar apenas o Prometheus, execute:
+
+   ~~~bash
+   docker compose --profile monitoring stop prometheus
+   ~~~
 
 ## Testes
 
@@ -296,7 +332,6 @@ Para carga, execute os agentes com `-agents 5`, `20`, `50` e `100`, preparando u
 
 * O terminal não mostra patrimônio total, preço médio, lucro/prejuízo nem histórico do investidor.
 * Há uma única instância do motor, sem replicação.
-* Não há métricas do sistema nem rastreamento de cada ordem nos logs.
 * Não há TLS; o token do WebSocket vai na URL (o Nginx não registra os parâmetros).
 * O cadastro é aberto e não há limite de tentativas de login.
 * As senhas do PostgreSQL e do RabbitMQ no Compose são apenas para desenvolvimento.

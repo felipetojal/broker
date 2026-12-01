@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"math"
 	"time"
 
@@ -78,6 +79,11 @@ func (bw *BatchWorker) flush(ctx context.Context) error {
 	defer cancel()
 	err := bw.persist(flushCtx)
 	for _, request := range bw.batch {
+		if err == nil {
+			observability.Trade("settlement_confirmed", request.Trade)
+		} else {
+			observability.Trade("settlement_error", request.Trade)
+		}
 		request.Result <- PersistResult{TradeID: request.Trade.IdTrade, Err: err}
 	}
 	// O lote foi concluído ou devolvido ao consumidor. Não reter cópias para

@@ -18,10 +18,11 @@ import (
 
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/auth"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/broker"
-	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/homebroker"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/db"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/engine"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/homebroker"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/market"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/testkit"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/user"
 	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/ws"
@@ -132,6 +133,8 @@ func main() {
 	store := db.NewOrderStore(pool, um)
 	ex := engine.NewExchange(rabbit, store)
 
+	http.HandleFunc("/metrics", observability.Metrics)
+	http.HandleFunc("/metrics/prometheus", observability.Metrics)
 	marketview.Register(http.DefaultServeMux, ex, pool)
 
 	store.Bind(ex)
@@ -196,7 +199,9 @@ func main() {
 				return
 			case now := <-timer.C:
 				for _, o := range ex.ExpiredOrders(now.Add(-30 * time.Minute)) {
-					_, _ = store.Cancel(&o)
+					if _, err := store.Cancel(&o); err == nil {
+						observability.Order("expired", &o)
+					}
 				}
 			}
 		}
@@ -239,9 +244,6 @@ func main() {
 	}
 
 	testkit.Register(um, ex)
-
-	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
-	registerOrderStatus(http.DefaultServeMux, authService, pool)
 
 	authService.RegisterRoutes(http.DefaultServeMux, hub.DisconnectSession)
 	registerOrderStatus(http.DefaultServeMux, authService, pool)

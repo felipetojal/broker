@@ -3,6 +3,7 @@ package ws
 import (
 	"bytes"
 	"encoding/json"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"log"
 	"net/http"
 	"sync"
@@ -137,12 +138,15 @@ func (c *Client) readPump() {
 			status, message := "accepted", "Ordem persistida."
 			var err error
 			if order.FlagCancelar {
+				observability.Order("cancel_requested", &order)
 				_, err = c.ex.CancelOrder(&order)
 				status, message = "canceled", "Cancelamento persistido."
 			} else {
+				observability.Order("received", &order)
 				err = c.ex.SubmitOrder(&order)
 			}
 			if err != nil {
+				observability.Order("request_error", &order)
 				status, message = "error", err.Error()
 			}
 			payload, _ := json.Marshal(map[string]string{"status": status, "id": order.Id, "ticker": order.Ticker, "message": message})

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"io"
 	"log"
 	"math"
@@ -353,6 +354,7 @@ func (mq *RabbitMQ) Publish(ctx context.Context, msg []byte) error {
 		err = publishAttempt(attemptCtx, s, t, body)
 		cancel()
 		if err == nil {
+			observability.Trade("published", t)
 			return nil
 		}
 		if errors.Is(err, ErrUnroutableTrade) || permanentAMQP(err) {

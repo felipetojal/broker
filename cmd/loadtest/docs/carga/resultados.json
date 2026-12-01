@@ -1,0 +1,329 @@
+{
+  "started": "2026-11-30T17:17:47.671080657-03:00",
+  "server": "http://localhost",
+  "ticker": "PETR4",
+  "duration": "30s",
+  "environment": "linux/amd64, 16 CPUs lógicas, 11.6 GiB de memória, 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "results": [
+    {
+      "users": 5,
+      "rate_per_user": 2,
+      "sending_seconds": 30.000452742,
+      "connect_ms": 5,
+      "sent": 300,
+      "accepted": 300,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 150,
+      "sent_per_second": 9.999849088277468,
+      "accepted_per_second": 9.999849088277468,
+      "trades_per_second": 4.710657121108152,
+      "response": {
+        "count": 300,
+        "mean_ms": 10.232033333333332,
+        "p50_ms": 10.415,
+        "p95_ms": 19.016,
+        "p99_ms": 21.675,
+        "max_ms": 25.315
+      },
+      "trade": {
+        "count": 150,
+        "mean_ms": 1116.3510733333335,
+        "p50_ms": 991.71,
+        "p95_ms": 1971.821,
+        "p99_ms": 1986.542,
+        "max_ms": 1993.033
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 9,
+          "mean_cpu_percent": 5.293333333333333,
+          "max_cpu_percent": 8.84,
+          "max_memory_mib": 98.09
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 9,
+          "mean_cpu_percent": 0.8466666666666667,
+          "max_cpu_percent": 1.07,
+          "max_memory_mib": 14.14
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 9,
+          "mean_cpu_percent": 17.823333333333334,
+          "max_cpu_percent": 42.7,
+          "max_memory_mib": 136.5
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 9,
+          "mean_cpu_percent": 94.34222222222223,
+          "max_cpu_percent": 310.16,
+          "max_memory_mib": 186.1
+        }
+      ],
+      "consistency": "OK"
+    },
+    {
+      "users": 20,
+      "rate_per_user": 2,
+      "sending_seconds": 30.001584781,
+      "connect_ms": 8,
+      "sent": 1201,
+      "accepted": 1201,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 600,
+      "sent_per_second": 40.03121864284294,
+      "accepted_per_second": 40.025335270712866,
+      "trades_per_second": 19.447386299188388,
+      "response": {
+        "count": 1201,
+        "mean_ms": 8.292810990840957,
+        "p50_ms": 6.546,
+        "p95_ms": 17.395,
+        "p99_ms": 23.965,
+        "max_ms": 57.883
+      },
+      "trade": {
+        "count": 600,
+        "mean_ms": 1194.1518050000002,
+        "p50_ms": 1170.279,
+        "p95_ms": 2082.214,
+        "p99_ms": 2131.49,
+        "max_ms": 2182.987
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 9,
+          "mean_cpu_percent": 12.115555555555556,
+          "max_cpu_percent": 16,
+          "max_memory_mib": 98.12
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 9,
+          "mean_cpu_percent": 1.6444444444444446,
+          "max_cpu_percent": 2.23,
+          "max_memory_mib": 14.79
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 9,
+          "mean_cpu_percent": 19.13111111111111,
+          "max_cpu_percent": 27.93,
+          "max_memory_mib": 138.2
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 9,
+          "mean_cpu_percent": 144.8788888888889,
+          "max_cpu_percent": 681.58,
+          "max_memory_mib": 194.9
+        }
+      ],
+      "consistency": "OK"
+    },
+    {
+      "users": 50,
+      "rate_per_user": 2,
+      "sending_seconds": 30.000976149,
+      "connect_ms": 14,
+      "sent": 3000,
+      "accepted": 3000,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 1500,
+      "sent_per_second": 99.99674627587065,
+      "accepted_per_second": 99.99674627587065,
+      "trades_per_second": 46.759355134034884,
+      "response": {
+        "count": 3000,
+        "mean_ms": 8.970258999999977,
+        "p50_ms": 8.886,
+        "p95_ms": 18.009,
+        "p99_ms": 27.852,
+        "max_ms": 58.301
+      },
+      "trade": {
+        "count": 1500,
+        "mean_ms": 1318.134215333333,
+        "p50_ms": 1311.714,
+        "p95_ms": 2222.861,
+        "p99_ms": 2358.946,
+        "max_ms": 2473.045
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 9,
+          "mean_cpu_percent": 20.573333333333334,
+          "max_cpu_percent": 32.52,
+          "max_memory_mib": 98.46
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 9,
+          "mean_cpu_percent": 3.247777777777778,
+          "max_cpu_percent": 6.79,
+          "max_memory_mib": 15.64
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 9,
+          "mean_cpu_percent": 22.11111111111111,
+          "max_cpu_percent": 42.29,
+          "max_memory_mib": 140.1
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 9,
+          "mean_cpu_percent": 93.2688888888889,
+          "max_cpu_percent": 549.11,
+          "max_memory_mib": 141.8
+        }
+      ],
+      "consistency": "OK"
+    },
+    {
+      "users": 100,
+      "rate_per_user": 2,
+      "sending_seconds": 30.001089768,
+      "connect_ms": 35,
+      "sent": 6000,
+      "accepted": 6000,
+      "rejected": 0,
+      "unanswered": 0,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 3000,
+      "sent_per_second": 199.99273514390026,
+      "accepted_per_second": 181.63207258105965,
+      "trades_per_second": 85.48391790778852,
+      "response": {
+        "count": 6000,
+        "mean_ms": 1697.0591686666642,
+        "p50_ms": 1601.542,
+        "p95_ms": 2997.142,
+        "p99_ms": 3039.522,
+        "max_ms": 3058.024
+      },
+      "trade": {
+        "count": 3000,
+        "mean_ms": 2627.879198999997,
+        "p50_ms": 2508.746,
+        "p95_ms": 4088.616,
+        "p99_ms": 5283.829,
+        "max_ms": 5615.958
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 9,
+          "mean_cpu_percent": 55.64555555555555,
+          "max_cpu_percent": 71.21,
+          "max_memory_mib": 99.46
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 9,
+          "mean_cpu_percent": 10.763333333333334,
+          "max_cpu_percent": 13.68,
+          "max_memory_mib": 17.51
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 9,
+          "mean_cpu_percent": 47.080000000000005,
+          "max_cpu_percent": 64.04,
+          "max_memory_mib": 146.5
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 9,
+          "mean_cpu_percent": 202.38111111111112,
+          "max_cpu_percent": 667.4,
+          "max_memory_mib": 199.8
+        }
+      ],
+      "consistency": "OK"
+    },
+    {
+      "users": 100,
+      "rate_per_user": 20,
+      "sending_seconds": 30.000811638,
+      "connect_ms": 37,
+      "sent": 59995,
+      "accepted": 26784,
+      "rejected": 0,
+      "unanswered": 33211,
+      "disconnects": 0,
+      "send_errors": 0,
+      "trades": 13334,
+      "sent_per_second": 1999.7792301061745,
+      "accepted_per_second": 222.7327596157592,
+      "trades_per_second": 111.04282897997993,
+      "response": {
+        "count": 26784,
+        "mean_ms": 56034.46171572587,
+        "p50_ms": 56667.833,
+        "p95_ms": 101904.957,
+        "p99_ms": 106022.743,
+        "max_ms": 106857.375
+      },
+      "trade": {
+        "count": 13334,
+        "mean_ms": 56581.9419821506,
+        "p50_ms": 57223.35,
+        "p95_ms": 102322.433,
+        "p99_ms": 106206.842,
+        "max_ms": 106834.731
+      },
+      "reasons": {},
+      "usage": [
+        {
+          "name": "broker-motor_p-1",
+          "samples": 30,
+          "mean_cpu_percent": 63.03933333333334,
+          "max_cpu_percent": 79.54,
+          "max_memory_mib": 129
+        },
+        {
+          "name": "broker-nginx-1",
+          "samples": 30,
+          "mean_cpu_percent": 16.348333333333333,
+          "max_cpu_percent": 34.6,
+          "max_memory_mib": 18.77
+        },
+        {
+          "name": "broker-postgres-1",
+          "samples": 30,
+          "mean_cpu_percent": 64.02500000000003,
+          "max_cpu_percent": 138.57,
+          "max_memory_mib": 172.3
+        },
+        {
+          "name": "broker-rabbitmq-1",
+          "samples": 30,
+          "mean_cpu_percent": 95.81700000000001,
+          "max_cpu_percent": 582.56,
+          "max_memory_mib": 198.1
+        }
+      ],
+      "consistency": "OK"
+    }
+  ]
+}

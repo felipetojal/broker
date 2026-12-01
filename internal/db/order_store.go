@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"log"
 	"sync"
 	"time"
@@ -98,6 +99,7 @@ func (s *OrderStore) Submit(o *engine.Order) error {
 		log.Printf("ordem %s não persistida: %v", o.Id, err)
 		return errors.New("ordem não registrada; confira se o ID já foi usado")
 	}
+	observability.Order("admitted", o)
 	// Once persisted, any RAM/matching failure is fatal. The order remains
 	// recoverable; do not delete it or tell the client it was never accepted.
 	if err := s.ex.ProcessOrder(o.Ticker, o); err != nil {
@@ -153,6 +155,7 @@ func (s *OrderStore) Cancel(o *engine.Order) (*engine.Order, error) {
 		CreateAt:  time.Now().UTC(),
 	})
 
+	observability.Order("canceled", canceled)
 	return canceled, nil
 }
 
@@ -194,6 +197,7 @@ func (s *OrderStore) RegistrarExecucao(t engine.Trade) error {
 	if err := tx.Commit(ctx); err != nil {
 		return s.fail(err)
 	}
+	observability.Trade("matched", t)
 	if err := s.um.RegistrarExecucao(t); err != nil {
 		return s.fail(err)
 	}

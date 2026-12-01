@@ -1,0 +1,249 @@
+time,agent,kind,status,order_id,side,price,quantity,reason,trade_id,strategy,baseline_price,observed_price,change_pct,threshold_pct,signal,window_ready
+2026-11-30T19:46:51.80174552Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-1,2,98,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.802003828Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.802024927Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-3,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.802063605Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.802072847Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-5,1,104,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.802098669Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.802111897Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-7,1,95,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.802134705Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.802143599Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-9,2,98,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.802231002Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.804946308Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-1,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.80499883Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-7,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.805375902Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-9,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.80630002Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-3,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.810297923Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-5,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.800977068Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.801178942Z,random_t30164642-PRIO3_02,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:52.801290591Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.801322758Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-14,1,103,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.801436977Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.801464447Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-16,1,103,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.801518353Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.80156325Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-18,2,95,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.801597799Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.801611519Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-20,2,101,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.826099392Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-14,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.829151702Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-18,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.829734114Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-20,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.838509476Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-16,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.385093479Z,,trade_ws,,,,98,1,,5OFECGT3JUANLF2HAENBKTEFFK,,,,,,,
+2026-11-30T19:46:53.385809197Z,,trade_ws,,,,98,1,,BS4GXR3K2J2SJ66LRDDVUUGHXD,,,,,,,
+2026-11-30T19:46:53.385894598Z,,trade_ws,,,,98,3,,PDG2P57XL4SOFLPX4ZJCXUZU36,,,,,,,
+2026-11-30T19:46:53.385918227Z,,trade_ws,,,,95,3,,CX2ZDCFV5RMRV4JADNKYPKZUQR,,,,,,,
+2026-11-30T19:46:53.385942356Z,,trade_ws,,,,98,1,,7633XJDCYV5BRMTMZADS2RKCGL,,,,,,,
+2026-11-30T19:46:53.38595592Z,,trade_ws,,,,101,1,,NFA7OTD6O367RQG72VAJ36P76Q,,,,,,,
+2026-11-30T19:46:53.385973412Z,,trade_ws,,,,103,1,,RH5WZDV6KAEJBSJAQ25AH42J7I,,,,,,,
+2026-11-30T19:46:53.801137129Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-21,2,101,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.801214334Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.801237055Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-23,2,99,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.801258386Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.80126421Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-25,1,104,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.801277184Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.80128222Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-27,2,99,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.801293761Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.801303403Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-29,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.801315304Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.802712378Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-23,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.802994033Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-21,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.803704944Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-27,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.8042623Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-29,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.807909435Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-25,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.801062552Z,random_t30164642-PRIO3_03,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-31,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.801169898Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-32,2,101,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.801194649Z,random_t30164642-PRIO3_05,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-33,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.801214509Z,random_t30164642-PRIO3_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:54.801235423Z,random_t30164642-PRIO3_07,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-35,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.801255974Z,random_t30164642-PRIO3_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:54.80126196Z,random_t30164642-PRIO3_09,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-37,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.80127972Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-38,1,96,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.801311765Z,random_t30164642-PRIO3_01,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-39,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.801330547Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-40,1,97,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.802714789Z,random_t30164642-PRIO3_03,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-31,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.802949361Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-40,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.803575622Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-38,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.80420479Z,random_t30164642-PRIO3_09,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-37,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.804790262Z,random_t30164642-PRIO3_07,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-35,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.805322956Z,random_t30164642-PRIO3_01,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-39,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.806042192Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-32,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.808374769Z,random_t30164642-PRIO3_05,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-33,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:55.374379986Z,,trade_ws,,,,99,1,,ZY4ZDT4PVE4KOLTVHD434EVKH6,,,,,,,
+2026-11-30T19:46:55.801024218Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-41,2,101,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.801115058Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:55.801126884Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-43,2,98,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.801143944Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:55.801162896Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-45,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.801200061Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:55.801214493Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-47,1,95,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.801228185Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:55.801254648Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-49,1,96,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.801285254Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:55.802732889Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-45,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.803081788Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-49,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.803687026Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-47,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.8042646Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-41,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.804810229Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-43,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:56.80066031Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:56.800780047Z,random_t30164642-PRIO3_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:56.800787137Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:56.80079341Z,random_t30164642-PRIO3_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:56.800796511Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:56.80080372Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-56,1,97,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:56.800890709Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:56.800928157Z,random_t30164642-PRIO3_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:56.80094569Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:56.800974628Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-60,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:56.802895968Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-56,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:56.803573559Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-60,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:57.050946558Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-3,2,103,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:57.051031513Z,random_t30164642-PRIO3_06,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-7,1,95,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:57.05288954Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-3,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:57.053622986Z,random_t30164642-PRIO3_06,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-7,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:57.80111165Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-61,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:57.801203037Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:57.801217824Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-63,2,96,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:57.801232949Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:57.801237824Z,random_t30164642-PRIO3_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.801241146Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:57.801252134Z,random_t30164642-PRIO3_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.80125583Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:57.801259677Z,random_t30164642-PRIO3_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.801263021Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,99,-1.0000,2.00,wait,true
+2026-11-30T19:46:57.806076506Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-63,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:57.806838734Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-61,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:58.801490137Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,99,-3.8835,2.00,wait,true
+2026-11-30T19:46:58.8017599Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-72,2,104,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:58.801973047Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,99,-3.8835,2.00,wait,true
+2026-11-30T19:46:58.802000921Z,random_t30164642-PRIO3_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:58.802013633Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,99,-3.8835,2.00,wait,true
+2026-11-30T19:46:58.802037388Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-76,1,97,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:58.802091091Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,99,-3.8835,2.00,wait,true
+2026-11-30T19:46:58.802106823Z,random_t30164642-PRIO3_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:58.802117913Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,99,-3.8835,2.00,wait,true
+2026-11-30T19:46:58.802167375Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-80,2,103,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:58.806613173Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-76,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:58.810041486Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-80,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:58.811676004Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-72,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.051807135Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-21,2,101,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.051892429Z,random_t30164642-PRIO3_04,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-23,2,99,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.051912514Z,random_t30164642-PRIO3_08,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-27,2,99,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.051925623Z,random_t30164642-PRIO3_00,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-29,2,103,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.05423451Z,random_t30164642-PRIO3_00,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-29,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.055115578Z,random_t30164642-PRIO3_08,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-27,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.056401344Z,random_t30164642-PRIO3_04,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-23,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.057233386Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-21,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.353085074Z,,trade_ws,,,,97,3,,ESAALUQCVHGD4U6OVQJVHMQDKM,,,,,,,
+2026-11-30T19:46:59.801424824Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-81,1,98,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.801839667Z,random_t30164642-PRIO3_09,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-82,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.802237559Z,random_t30164642-PRIO3_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.802287109Z,random_t30164642-PRIO3_01,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-84,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.802314385Z,random_t30164642-PRIO3_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.80232592Z,random_t30164642-PRIO3_03,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-86,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.802346646Z,random_t30164642-PRIO3_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.802354846Z,random_t30164642-PRIO3_05,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-88,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.802422314Z,random_t30164642-PRIO3_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:59.802463429Z,random_t30164642-PRIO3_07,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-90,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.80567852Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-81,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.808776683Z,random_t30164642-PRIO3_09,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-82,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.809327477Z,random_t30164642-PRIO3_01,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-84,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.809957972Z,random_t30164642-PRIO3_07,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-90,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.810486545Z,random_t30164642-PRIO3_05,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-88,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.811082757Z,random_t30164642-PRIO3_03,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-86,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:47:00.050911396Z,random_t30164642-PRIO3_03,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-31,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.051028985Z,random_t30164642-PRIO3_04,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-32,2,101,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.051049749Z,random_t30164642-PRIO3_05,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-33,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.051061831Z,random_t30164642-PRIO3_07,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-35,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.051089171Z,random_t30164642-PRIO3_09,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-37,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.051102819Z,random_t30164642-PRIO3_00,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-38,1,96,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.05111426Z,random_t30164642-PRIO3_01,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-39,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.05112527Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-40,1,97,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.052271024Z,random_t30164642-PRIO3_03,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-31,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.052999598Z,random_t30164642-PRIO3_01,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-39,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.053659307Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-40,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.054258325Z,random_t30164642-PRIO3_04,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-32,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.054868723Z,random_t30164642-PRIO3_00,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-38,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.056544867Z,random_t30164642-PRIO3_09,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-37,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.057099561Z,random_t30164642-PRIO3_07,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-35,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.058271098Z,random_t30164642-PRIO3_05,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-33,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.801321902Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,99,97,-2.0202,2.00,wait,true
+2026-11-30T19:47:00.801380857Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-92,2,100,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.801446754Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,99,97,-2.0202,2.00,wait,true
+2026-11-30T19:47:00.801457403Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-94,2,104,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.801474242Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,99,97,-2.0202,2.00,wait,true
+2026-11-30T19:47:00.80149551Z,random_t30164642-PRIO3_04,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.801501195Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,99,97,-2.0202,2.00,wait,true
+2026-11-30T19:47:00.801507965Z,random_t30164642-PRIO3_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.801511231Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,99,97,-2.0202,2.00,wait,true
+2026-11-30T19:47:00.801518417Z,random_t30164642-PRIO3_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.805669712Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-92,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.805709048Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-94,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:01.05179934Z,random_t30164642-PRIO3_04,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-41,2,101,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.051883253Z,random_t30164642-PRIO3_06,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-43,2,98,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.05190132Z,random_t30164642-PRIO3_08,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-45,2,103,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.051927701Z,random_t30164642-PRIO3_00,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-47,1,95,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.051942638Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-49,1,96,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.053322274Z,random_t30164642-PRIO3_04,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-41,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.054161341Z,random_t30164642-PRIO3_00,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-47,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.05496729Z,random_t30164642-PRIO3_08,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-45,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.054995012Z,random_t30164642-PRIO3_06,server_response,error,rt-t30164642-PRIO3-84bfc6b8ff45-43,,,,"ordem não encontrada, finalizada ou pertence a outro usuário",,random,,,,,,
+2026-11-30T19:47:01.055653072Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-49,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.354225065Z,,trade_ws,,,,98,3,,CUWS3ZPNAVVCU2AYXQVBKFKI5D,,,,,,,
+2026-11-30T19:47:01.354265718Z,,trade_ws,,,,98,2,,UV55ZWVXSSCXJJMANFBVB6YCW4,,,,,,,
+2026-11-30T19:46:59.322252132Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-101,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.322340932Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.322376615Z,random_t30164642-PRIO3_02,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-103,1,101,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.322396673Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.322404932Z,random_t30164642-PRIO3_04,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-105,2,102,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.322416623Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.322423906Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-107,1,97,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.322458695Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.322486645Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-109,1,102,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.322562329Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.325794507Z,random_t30164642-PRIO3_02,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-103,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.326515312Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-101,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.32712239Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-107,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.33044385Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-109,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.333889084Z,random_t30164642-PRIO3_04,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-105,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.571870534Z,random_t30164642-PRIO3_00,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-56,1,97,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.571948205Z,random_t30164642-PRIO3_04,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-60,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.573731167Z,random_t30164642-PRIO3_04,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-60,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.574423437Z,random_t30164642-PRIO3_00,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-56,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.321734281Z,random_t30164642-PRIO3_01,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.321811455Z,random_t30164642-PRIO3_02,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.321817409Z,random_t30164642-PRIO3_03,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.321826015Z,random_t30164642-PRIO3_04,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.321828952Z,random_t30164642-PRIO3_05,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.321837319Z,random_t30164642-PRIO3_06,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-116,2,98,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.32188276Z,random_t30164642-PRIO3_07,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.32190637Z,random_t30164642-PRIO3_08,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-118,1,102,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.321925572Z,random_t30164642-PRIO3_09,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.321934183Z,random_t30164642-PRIO3_00,submit,,rt-t30164642-PRIO3-84bfc6b8ff45-120,2,100,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.328836294Z,random_t30164642-PRIO3_06,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-116,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.329634071Z,random_t30164642-PRIO3_00,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-120,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.335625855Z,random_t30164642-PRIO3_08,server_response,accepted,rt-t30164642-PRIO3-84bfc6b8ff45-118,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.572543951Z,random_t30164642-PRIO3_06,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-61,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.574756677Z,random_t30164642-PRIO3_06,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-61,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.896386712Z,,trade_ws,,,,100,2,,G4MRGU2BOCAXCQQTH5PGD3BFEU,,,,,,,
+2026-11-30T19:47:00.896636584Z,,trade_ws,,,,100,2,,K44KHEDMBNDRPBXNM6ZVSLF33D,,,,,,,
+2026-11-30T19:47:00.896671817Z,,trade_ws,,,,102,1,,NNDKOUH5ZIIQPDKSJKKE3MOEGB,,,,,,,
+2026-11-30T19:47:01.071689192Z,random_t30164642-PRIO3_00,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-101,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.071782848Z,random_t30164642-PRIO3_06,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-107,1,97,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.071801231Z,random_t30164642-PRIO3_08,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-72,2,104,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.071813392Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-76,1,97,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.071824834Z,random_t30164642-PRIO3_06,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-80,2,103,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.071839425Z,random_t30164642-PRIO3_01,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-84,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.071850705Z,random_t30164642-PRIO3_03,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-86,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.071860664Z,random_t30164642-PRIO3_05,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-88,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.071873196Z,random_t30164642-PRIO3_07,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-90,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.071883845Z,random_t30164642-PRIO3_02,cancel,,rt-t30164642-PRIO3-84bfc6b8ff45-94,2,104,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.073108966Z,random_t30164642-PRIO3_00,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-101,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.073875693Z,random_t30164642-PRIO3_08,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-72,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.074547322Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-76,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.075058044Z,random_t30164642-PRIO3_02,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-94,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.075589479Z,random_t30164642-PRIO3_05,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-88,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.07614217Z,random_t30164642-PRIO3_03,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-86,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.076694537Z,random_t30164642-PRIO3_06,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-107,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.077190613Z,random_t30164642-PRIO3_07,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-90,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.077721056Z,random_t30164642-PRIO3_01,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-84,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.078174557Z,random_t30164642-PRIO3_06,server_response,canceled,rt-t30164642-PRIO3-84bfc6b8ff45-80,,,,Cancelamento persistido.,,random,,,,,,

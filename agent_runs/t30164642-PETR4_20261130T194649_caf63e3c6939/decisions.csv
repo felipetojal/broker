@@ -1,0 +1,246 @@
+time,agent,kind,status,order_id,side,price,quantity,reason,trade_id,strategy,baseline_price,observed_price,change_pct,threshold_pct,signal,window_ready
+2026-11-30T19:46:51.776459553Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-1,2,98,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.776809135Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.776824245Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-3,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.776860488Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.776866933Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-5,1,104,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.77688378Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.776888073Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-7,1,95,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.776900438Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.776906667Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-9,2,98,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:51.776940929Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:51.792699699Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-7,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.793762189Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-5,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.801756808Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-9,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.802572525Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-3,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:51.803407053Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-1,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.776813654Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.776977357Z,random_t30164642-PETR4_02,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:52.777006853Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.777022387Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-14,1,103,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.77722345Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.777247633Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-16,1,103,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.777295938Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.777309766Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-18,2,95,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.77734481Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,100,0.0000,2.00,wait,false
+2026-11-30T19:46:52.777361806Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-20,2,101,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:52.80521251Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-16,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.806655235Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-20,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.811084619Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-18,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:52.820644721Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-14,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.384897006Z,,trade_ws,,,,104,1,,IMFSMI35IOEVGBRTGUI44FPRAL,,,,,,,
+2026-11-30T19:46:53.384986918Z,,trade_ws,,,,98,3,,4QQNGT5BNQN6QFEHFSYVKJC4QG,,,,,,,
+2026-11-30T19:46:53.385006506Z,,trade_ws,,,,95,3,,EDQYEDONQ5KHNTMQV5XTRXHIWZ,,,,,,,
+2026-11-30T19:46:53.38502822Z,,trade_ws,,,,98,2,,NRXZ253J7P2F5XRIQJJ5DJSTK2,,,,,,,
+2026-11-30T19:46:53.385046889Z,,trade_ws,,,,101,1,,IGP5N7GVAMU5JYWTTJ4FMKU4PU,,,,,,,
+2026-11-30T19:46:53.385063584Z,,trade_ws,,,,103,1,,5V6X2DRALK6KGPPVVDCECRY2OV,,,,,,,
+2026-11-30T19:46:53.778902692Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-21,2,101,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.77921406Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.779246707Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-23,2,99,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.779333721Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.779370405Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-25,1,104,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.779414912Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.779441522Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-27,2,99,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.77947827Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.77949576Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-29,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:53.779526403Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: aquecimento da janela de observação,,reversion,0,103,0.0000,2.00,wait,false
+2026-11-30T19:46:53.796231357Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-25,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.797795978Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-21,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.798889189Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-23,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.799521028Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-29,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:53.800171397Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-27,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.776729481Z,random_t30164642-PETR4_03,submit,,rt-t30164642-PETR4-caf63e3c6939-31,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.776855093Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-32,2,101,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.776883031Z,random_t30164642-PETR4_05,submit,,rt-t30164642-PETR4-caf63e3c6939-33,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.776973866Z,random_t30164642-PETR4_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:54.776983181Z,random_t30164642-PETR4_07,submit,,rt-t30164642-PETR4-caf63e3c6939-35,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.777003364Z,random_t30164642-PETR4_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:54.77700948Z,random_t30164642-PETR4_09,submit,,rt-t30164642-PETR4-caf63e3c6939-37,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.777028066Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-38,1,96,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.777046607Z,random_t30164642-PETR4_01,submit,,rt-t30164642-PETR4-caf63e3c6939-39,2,102,3,reversion: variação=+3.0000% na janela de 5s; limiar=2.00%; referência=100; observado=103,,reversion,100,103,3.0000,2.00,sell,true
+2026-11-30T19:46:54.777080325Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-40,1,97,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:54.790914756Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-32,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.791898759Z,random_t30164642-PETR4_07,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-35,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.792845346Z,random_t30164642-PETR4_05,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-33,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.793661873Z,random_t30164642-PETR4_03,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-31,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.794398527Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-38,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:54.794932129Z,random_t30164642-PETR4_01,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-39,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.795603876Z,random_t30164642-PETR4_09,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-37,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:54.796093131Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-40,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.373796628Z,,trade_ws,,,,103,1,,OBSCRAKOQM472HRKIM2XY63D2D,,,,,,,
+2026-11-30T19:46:55.781582773Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-41,2,101,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.78193389Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:55.781976089Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-43,2,98,5,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.782024951Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:55.782048666Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-45,2,103,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.782100628Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:55.782134095Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-47,1,95,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.782230847Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:55.782254121Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-49,1,96,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:55.782320767Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:55.78865681Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-43,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.790497289Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-45,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.793098997Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-49,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.795131881Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-41,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:55.796405183Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-47,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:56.776672188Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:56.776909598Z,random_t30164642-PETR4_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:56.777016502Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:56.777038878Z,random_t30164642-PETR4_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:56.777071469Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:56.777107528Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-56,1,97,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:56.777234658Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:56.777323109Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-58,1,97,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:56.777379923Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:56.777558219Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-60,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:56.780667199Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-58,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:56.781625079Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-56,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:56.78236446Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-60,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:57.026489223Z,random_t30164642-PETR4_06,cancel,,rt-t30164642-PETR4-caf63e3c6939-7,1,95,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:57.029707635Z,random_t30164642-PETR4_06,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-7,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:57.776230514Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-61,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:57.776364396Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:57.776378045Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-63,2,96,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:57.776402442Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:57.776407077Z,random_t30164642-PETR4_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.776410401Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:57.776414599Z,random_t30164642-PETR4_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.776417746Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:57.776430815Z,random_t30164642-PETR4_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:57.776434095Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,100,103,3.0000,2.00,wait,true
+2026-11-30T19:46:57.796681469Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-63,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:57.797256427Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-61,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:58.775593909Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,103,0.0000,2.00,wait,true
+2026-11-30T19:46:58.775864881Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-72,2,104,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:58.776146769Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,103,0.0000,2.00,wait,true
+2026-11-30T19:46:58.776177586Z,random_t30164642-PETR4_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:58.776191327Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,103,0.0000,2.00,wait,true
+2026-11-30T19:46:58.776205828Z,random_t30164642-PETR4_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:58.776217846Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,103,0.0000,2.00,wait,true
+2026-11-30T19:46:58.776231233Z,random_t30164642-PETR4_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:58.776245436Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,103,0.0000,2.00,wait,true
+2026-11-30T19:46:58.776269038Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-80,2,103,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:58.794146015Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-80,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:58.797431098Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-72,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.026249044Z,random_t30164642-PETR4_02,cancel,,rt-t30164642-PETR4-caf63e3c6939-21,2,101,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.02638182Z,random_t30164642-PETR4_04,cancel,,rt-t30164642-PETR4-caf63e3c6939-23,2,99,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.026400418Z,random_t30164642-PETR4_08,cancel,,rt-t30164642-PETR4-caf63e3c6939-27,2,99,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.026413261Z,random_t30164642-PETR4_00,cancel,,rt-t30164642-PETR4-caf63e3c6939-29,2,103,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.02875475Z,random_t30164642-PETR4_00,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-29,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.02993575Z,random_t30164642-PETR4_04,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-23,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.030840724Z,random_t30164642-PETR4_02,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-21,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.031658555Z,random_t30164642-PETR4_08,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-27,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.353100271Z,,trade_ws,,,,97,3,,W2Q53645VMIQC23AOZCNHWIJUW,,,,,,,
+2026-11-30T19:46:59.776874604Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-81,1,98,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.777557871Z,random_t30164642-PETR4_09,submit,,rt-t30164642-PETR4-caf63e3c6939-82,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.777760987Z,random_t30164642-PETR4_00,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.77785845Z,random_t30164642-PETR4_01,submit,,rt-t30164642-PETR4-caf63e3c6939-84,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.778206368Z,random_t30164642-PETR4_02,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.778333265Z,random_t30164642-PETR4_03,submit,,rt-t30164642-PETR4-caf63e3c6939-86,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.778417408Z,random_t30164642-PETR4_04,wait,,,,,,aguardar: limite de ordens abertas,,random,,,,,,
+2026-11-30T19:46:59.778519462Z,random_t30164642-PETR4_05,submit,,rt-t30164642-PETR4-caf63e3c6939-88,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.77859996Z,random_t30164642-PETR4_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:46:59.778645291Z,random_t30164642-PETR4_07,submit,,rt-t30164642-PETR4-caf63e3c6939-90,1,98,3,reversion: variação=-5.8252% na janela de 5s; limiar=2.00%; referência=103; observado=97,,reversion,103,97,-5.8252,2.00,buy,true
+2026-11-30T19:46:59.785325866Z,random_t30164642-PETR4_09,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-82,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.789248353Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-81,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.789857787Z,random_t30164642-PETR4_01,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-84,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.790792098Z,random_t30164642-PETR4_07,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-90,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.791363636Z,random_t30164642-PETR4_05,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-88,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:46:59.791889661Z,random_t30164642-PETR4_03,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-86,,,,Ordem persistida.,,reversion,,,,,,
+2026-11-30T19:47:00.026625628Z,random_t30164642-PETR4_03,cancel,,rt-t30164642-PETR4-caf63e3c6939-31,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.026759644Z,random_t30164642-PETR4_04,cancel,,rt-t30164642-PETR4-caf63e3c6939-32,2,101,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.026792514Z,random_t30164642-PETR4_05,cancel,,rt-t30164642-PETR4-caf63e3c6939-33,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.026804941Z,random_t30164642-PETR4_07,cancel,,rt-t30164642-PETR4-caf63e3c6939-35,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.026838516Z,random_t30164642-PETR4_09,cancel,,rt-t30164642-PETR4-caf63e3c6939-37,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.026850188Z,random_t30164642-PETR4_00,cancel,,rt-t30164642-PETR4-caf63e3c6939-38,1,96,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.026861406Z,random_t30164642-PETR4_01,cancel,,rt-t30164642-PETR4-caf63e3c6939-39,2,102,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:00.026872075Z,random_t30164642-PETR4_02,cancel,,rt-t30164642-PETR4-caf63e3c6939-40,1,97,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.029779729Z,random_t30164642-PETR4_03,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-31,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.030986997Z,random_t30164642-PETR4_05,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-33,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.031684589Z,random_t30164642-PETR4_09,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-37,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.032633352Z,random_t30164642-PETR4_01,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-39,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.033208924Z,random_t30164642-PETR4_04,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-32,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.03384503Z,random_t30164642-PETR4_07,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-35,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:00.034444334Z,random_t30164642-PETR4_02,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-40,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.034933952Z,random_t30164642-PETR4_00,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-38,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.78164011Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,97,-5.8252,2.00,wait,true
+2026-11-30T19:47:00.781856241Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-92,2,100,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.782044457Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,97,-5.8252,2.00,wait,true
+2026-11-30T19:47:00.782112093Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-94,2,104,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.782164856Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,97,-5.8252,2.00,wait,true
+2026-11-30T19:47:00.78223736Z,random_t30164642-PETR4_04,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.782255554Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,97,-5.8252,2.00,wait,true
+2026-11-30T19:47:00.782276455Z,random_t30164642-PETR4_06,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.782287124Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: cooldown após envio anterior,,reversion,103,97,-5.8252,2.00,wait,true
+2026-11-30T19:47:00.782306961Z,random_t30164642-PETR4_08,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.791797576Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-92,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.791833771Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-94,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:01.026523401Z,random_t30164642-PETR4_04,cancel,,rt-t30164642-PETR4-caf63e3c6939-41,2,101,4,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.026661351Z,random_t30164642-PETR4_06,cancel,,rt-t30164642-PETR4-caf63e3c6939-43,2,98,5,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.026681031Z,random_t30164642-PETR4_08,cancel,,rt-t30164642-PETR4-caf63e3c6939-45,2,103,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.026737152Z,random_t30164642-PETR4_00,cancel,,rt-t30164642-PETR4-caf63e3c6939-47,1,95,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.026750332Z,random_t30164642-PETR4_02,cancel,,rt-t30164642-PETR4-caf63e3c6939-49,1,96,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.029145073Z,random_t30164642-PETR4_00,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-47,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.030170687Z,random_t30164642-PETR4_06,server_response,error,rt-t30164642-PETR4-caf63e3c6939-43,,,,"ordem não encontrada, finalizada ou pertence a outro usuário",,random,,,,,,
+2026-11-30T19:47:01.030213253Z,random_t30164642-PETR4_08,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-45,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.030957791Z,random_t30164642-PETR4_02,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-49,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.031648103Z,random_t30164642-PETR4_04,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-41,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.354177336Z,,trade_ws,,,,98,3,,BFWKBBMK2OFHIMM7CLBWT3HP7G,,,,,,,
+2026-11-30T19:47:01.354233407Z,,trade_ws,,,,98,2,,AKSDSIRVGCVLEL45U25M4M4K5C,,,,,,,
+2026-11-30T19:46:59.297598213Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-101,1,97,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.298042688Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.298096569Z,random_t30164642-PETR4_02,submit,,rt-t30164642-PETR4-caf63e3c6939-103,1,101,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.298151271Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.298207488Z,random_t30164642-PETR4_04,submit,,rt-t30164642-PETR4-caf63e3c6939-105,2,102,2,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.298252789Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.298341157Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-107,1,97,1,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.298415298Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.298440969Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-109,1,102,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:46:59.298542861Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:46:59.307529999Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-101,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.307668212Z,random_t30164642-PETR4_04,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-105,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.307790558Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-107,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.313230919Z,random_t30164642-PETR4_02,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-103,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.31909702Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-109,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:46:59.546590674Z,random_t30164642-PETR4_00,cancel,,rt-t30164642-PETR4-caf63e3c6939-56,1,97,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.546726489Z,random_t30164642-PETR4_02,cancel,,rt-t30164642-PETR4-caf63e3c6939-58,1,97,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.546745097Z,random_t30164642-PETR4_04,cancel,,rt-t30164642-PETR4-caf63e3c6939-60,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:46:59.548695285Z,random_t30164642-PETR4_00,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-56,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.549498798Z,random_t30164642-PETR4_02,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-58,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:46:59.549994839Z,random_t30164642-PETR4_04,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-60,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.296859891Z,random_t30164642-PETR4_01,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.296920485Z,random_t30164642-PETR4_02,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.296926335Z,random_t30164642-PETR4_03,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.296933302Z,random_t30164642-PETR4_04,wait,,,,,,aguardar: evitar cruzamento com ordem do próprio agente,,random,,,,,,
+2026-11-30T19:47:00.296935868Z,random_t30164642-PETR4_05,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.296943081Z,random_t30164642-PETR4_06,submit,,rt-t30164642-PETR4-caf63e3c6939-116,2,98,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.297010532Z,random_t30164642-PETR4_07,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.297020573Z,random_t30164642-PETR4_08,submit,,rt-t30164642-PETR4-caf63e3c6939-118,1,102,4,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.297037943Z,random_t30164642-PETR4_09,wait,,,,,,aguardar: sem preço de referência para a janela,,reversion,0,98,0.0000,2.00,wait,false
+2026-11-30T19:47:00.297045356Z,random_t30164642-PETR4_00,submit,,rt-t30164642-PETR4-caf63e3c6939-120,2,100,3,"sorteio de lado, preço e quantidade; sem previsão de mercado",,random,,,,,,
+2026-11-30T19:47:00.309995544Z,random_t30164642-PETR4_06,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-116,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.310571324Z,random_t30164642-PETR4_00,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-120,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.317098722Z,random_t30164642-PETR4_08,server_response,accepted,rt-t30164642-PETR4-caf63e3c6939-118,,,,Ordem persistida.,,random,,,,,,
+2026-11-30T19:47:00.546632596Z,random_t30164642-PETR4_06,cancel,,rt-t30164642-PETR4-caf63e3c6939-61,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:00.548976596Z,random_t30164642-PETR4_06,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-61,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:00.895118366Z,,trade_ws,,,,100,2,,UY67H6ZF7ZOL2CCDTQKQP4ARA2,,,,,,,
+2026-11-30T19:47:00.895175433Z,,trade_ws,,,,100,2,,FXOBA7VQC5AAR32NJA5OWSQSVC,,,,,,,
+2026-11-30T19:47:00.895194381Z,,trade_ws,,,,102,1,,AQ3MPTKQN6AW4JWDDHTHBJ2ZBX,,,,,,,
+2026-11-30T19:47:01.047766696Z,random_t30164642-PETR4_00,cancel,,rt-t30164642-PETR4-caf63e3c6939-101,1,97,3,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.048273088Z,random_t30164642-PETR4_06,cancel,,rt-t30164642-PETR4-caf63e3c6939-107,1,97,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.048393325Z,random_t30164642-PETR4_08,cancel,,rt-t30164642-PETR4-caf63e3c6939-72,2,104,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.048438364Z,random_t30164642-PETR4_06,cancel,,rt-t30164642-PETR4-caf63e3c6939-80,2,103,1,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.048472448Z,random_t30164642-PETR4_01,cancel,,rt-t30164642-PETR4-caf63e3c6939-84,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.048510563Z,random_t30164642-PETR4_03,cancel,,rt-t30164642-PETR4-caf63e3c6939-86,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.048577995Z,random_t30164642-PETR4_05,cancel,,rt-t30164642-PETR4-caf63e3c6939-88,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.048612286Z,random_t30164642-PETR4_07,cancel,,rt-t30164642-PETR4-caf63e3c6939-90,1,98,3,ordem antiga ou encerramento do experimento,,reversion,,,,,,
+2026-11-30T19:47:01.0486562Z,random_t30164642-PETR4_02,cancel,,rt-t30164642-PETR4-caf63e3c6939-94,2,104,2,ordem antiga ou encerramento do experimento,,random,,,,,,
+2026-11-30T19:47:01.054157743Z,random_t30164642-PETR4_00,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-101,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.056216518Z,random_t30164642-PETR4_08,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-72,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.057142815Z,random_t30164642-PETR4_05,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-88,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.057968027Z,random_t30164642-PETR4_07,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-90,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.058716171Z,random_t30164642-PETR4_02,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-94,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.059667728Z,random_t30164642-PETR4_01,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-84,,,,Cancelamento persistido.,,reversion,,,,,,
+2026-11-30T19:47:01.060086823Z,random_t30164642-PETR4_06,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-107,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.060748578Z,random_t30164642-PETR4_06,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-80,,,,Cancelamento persistido.,,random,,,,,,
+2026-11-30T19:47:01.061323001Z,random_t30164642-PETR4_03,server_response,canceled,rt-t30164642-PETR4-caf63e3c6939-86,,,,Cancelamento persistido.,,reversion,,,,,,

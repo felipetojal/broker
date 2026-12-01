@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"github.com/gabrielamb2k/Multiplayer-market-trading/internal/observability"
 	"math"
 	"sort"
 
@@ -188,6 +189,7 @@ func Recover(ctx context.Context, pool *pgxpool.Pool, um *user.UserManager, ex *
 			if err := ex.RestoreOrder(o); err != nil {
 				return nil, err
 			}
+			observability.Order("restored", o)
 		}
 	}
 	if err := tx.Commit(ctx); err != nil {
